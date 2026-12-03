@@ -15,22 +15,6 @@
 <meta property="og:image" content="https://funds.madaar.co/header.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-/* the form keeps its title in place and scrolls its own fields, so every field stays reachable beside a long list */
-@media (min-width: 881px) {
-  .profile { display: flex; flex-direction: column; max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); }
-  .profile > h2, .profile > .sub { flex: none; }
-  .profile-scroll {
-    flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-    margin-inline: -22px; padding: 4px 22px 22px;
-    scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 26px), transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 26px), transparent 100%);
-  }
-  .profile-scroll::-webkit-scrollbar { width: 6px; }
-  .profile-scroll::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
-}
-</style></head><body>
 <script>
 (function () {
   var l = "ar";
@@ -672,6 +656,72 @@ html[lang="ar"] .ename { line-height: 1.6; }
 .emeta .st-quiet { color: var(--accent); }
 .emeta .st-unclear, .emeta .st-paused { color: var(--warn); }
 .dir-none { color: var(--ink-2); font-style: italic; text-align: center; padding: 24px 0; }
+
+/* ---------- Join the community: a dialog in the same night-and-brass hand, opened after real engagement ---------- */
+.hero-actions { display: flex; align-items: center; gap: 10px; }
+.join-open {
+  font: inherit; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.03em;
+  color: var(--night); background: var(--hero-brass); border: 1px solid var(--hero-brass);
+  border-radius: var(--radius); padding: 7px 16px; cursor: pointer; white-space: nowrap;
+}
+.join-open:hover { background: #e7bb63; border-color: #e7bb63; }
+.join-open:focus-visible { outline: 2px solid var(--hero-ink); outline-offset: 2px; }
+.join-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 0 0 26px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.join-cta p { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; color: var(--ink); }
+html[lang="ar"] .join-cta p { line-height: 1.6; }
+body.join-off .join-open, body.join-off .join-cta, body.joined .join-open, body.joined .join-cta { display: none; }
+@media (max-width: 520px) { .hero-top .eyebrow { display: none; } .hero-actions { margin-inline-start: auto; } }
+
+dialog.join {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
+  padding: 0; border: 1px solid var(--accent); outline: 1px solid var(--line-strong); outline-offset: 4px;
+  border-radius: var(--radius); background: var(--surface); color: var(--ink);
+  overflow: auto; overscroll-behavior: contain;
+}
+dialog.join::backdrop { background: rgba(6, 8, 7, 0.8); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.join-plate {
+  height: 156px; background: var(--night) url("plates/men.jpg") center 62% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent); mask-image: linear-gradient(to bottom, #000 52%, transparent);
+}
+.join-x {
+  position: absolute; top: 10px; inset-inline-end: 10px; width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.35rem; line-height: 1; cursor: pointer;
+  color: var(--hero-ink); background: rgba(6, 8, 7, 0.6); border: 1px solid rgba(241, 234, 219, 0.35);
+}
+.join-x:hover { border-color: var(--hero-brass); color: var(--hero-brass); }
+.join-body, .join-done { position: relative; padding: 0 28px 26px; margin-top: -30px; }
+.join .eyebrow { color: var(--accent); }
+.join h2 { font-size: clamp(1.65rem, 4.8vw, 2.15rem); line-height: 1.08; margin: 10px 0 8px; }
+html[lang="ar"] .join h2 { line-height: 1.5; }
+.join-lead { color: var(--ink-2); margin: 0 0 18px; font-size: 0.98rem; }
+.join .field { margin-bottom: 12px; }
+.join input[type="text"], .join input[type="email"] {
+  width: 100%; min-height: 44px; padding: 9px 12px;
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius);
+}
+.join input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.join input[aria-invalid="true"] { border-color: var(--warn); }
+.join-profile { margin: 2px 0 8px; font-size: 0.84rem; color: var(--ink-2); font-style: italic; }
+.join-profile b { font-style: normal; font-weight: 600; color: var(--ink); }
+html[lang="ar"] .join-profile { font-style: normal; }
+.join-consent { margin: 0 0 14px; font-size: 0.78rem; line-height: 1.6; color: var(--ink-2); }
+.join-err { margin: 0 0 12px; font-size: 0.9rem; color: var(--warn); }
+.join-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.join-go {
+  min-height: 46px; padding: 11px 24px; border: 0; border-radius: var(--radius); cursor: pointer;
+  font: inherit; font-weight: 700; font-size: 1rem; color: var(--night); background: var(--accent);
+}
+.join-go:hover { background: #e7bb63; }
+.join-go[disabled] { opacity: 0.6; cursor: progress; }
+.join-later { padding: 8px 0; background: none; border: 0; cursor: pointer; font: inherit; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.join-later:hover { color: var(--ink); }
+.join-done h2 { color: var(--accent); }
+.join-done p { color: var(--ink-2); margin: 0 0 18px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog.join[open] { animation: join-in 0.35s ease-out; }
+  @keyframes join-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
 </style>
 
 </head>
@@ -683,7 +733,7 @@ html[lang="ar"] .ename { line-height: 1.6; }
   <div class="hero-in">
     <div class="hero-top">
       <span class="eyebrow" data-i18n="eyebrow">الاستثمار الجريء في السعودية</span>
-      <button type="button" class="lang" id="lang-toggle"></button>
+      <div class="hero-actions"><button type="button" class="join-open" data-join="header" data-i18n="joinOpen">انضم إلى المدار</button><button type="button" class="lang" id="lang-toggle"></button></div>
     </div>
     <div class="hero-copy">
       <h1 data-i18n="title">مُطابِق المستثمرين</h1>
@@ -816,12 +866,40 @@ html[lang="ar"] .ename { line-height: 1.6; }
 </div>
 <div class="horizon" aria-hidden="true"></div>
 <div class="wrap wrap-foot">
+  <div class="join-cta"><p data-i18n="joinCta">تبني شركة ناشئة في السعودية؟ انضم إلى مجتمع مدار.</p><button type="button" class="join-open" data-join="footer" data-i18n="joinOpen">انضم إلى المدار</button></div>
   <footer class="disclaimer" id="disclaimer" tabindex="-1">
     <div class="plate" aria-hidden="true"></div>
     <h2 data-i18n="discTitle">إخلاء المسؤولية</h2>
     <p data-i18n="discBody"></p>
   </footer>
 </div>
+
+<dialog class="join" id="join" aria-labelledby="join-title">
+  <div class="join-plate" aria-hidden="true"></div>
+  <button type="button" class="join-x" id="join-close" aria-label="إغلاق" data-i18n-aria="joinClose">×</button>
+  <form class="join-body" id="join-form" novalidate>
+    <span class="eyebrow" data-i18n="joinEyebrow">مجتمع مدار</span>
+    <h2 id="join-title" data-i18n="joinTitle">يهمّنا ما تبنيه</h2>
+    <p class="join-lead" data-i18n="joinLead"></p>
+    <div class="field"><label for="join-name" data-i18n="joinName">الاسم</label><input type="text" id="join-name" name="name" autocomplete="name" maxlength="120" required></div>
+    <div class="field"><label for="join-email" data-i18n="joinEmail">البريد الإلكتروني</label><input type="email" id="join-email" name="email" autocomplete="email" maxlength="200" dir="ltr" required></div>
+    <div class="field"><label for="join-building" data-i18n="joinBuilding">ماذا تبني؟ (اختياري)</label><input type="text" id="join-building" name="building" maxlength="280" data-i18n-ph="joinBuildingPh"></div>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" id="join-hp" tabindex="-1" autocomplete="off"></label></div>
+    <p class="join-profile" id="join-profile"></p>
+    <p class="join-consent" data-i18n="joinConsent"></p>
+    <p class="join-err" id="join-err" role="alert" hidden></p>
+    <div class="join-actions">
+      <button type="submit" class="join-go" id="join-go" data-i18n="joinGo">انضم إلى المدار</button>
+      <button type="button" class="join-later" id="join-later" data-i18n="joinLater">ليس الآن</button>
+    </div>
+  </form>
+  <div class="join-done" id="join-done" hidden>
+    <span class="eyebrow" data-i18n="joinEyebrow">مجتمع مدار</span>
+    <h2 data-i18n="joinDoneTitle" tabindex="-1" id="join-done-title">أنت الآن في المدار</h2>
+    <p id="join-done-body"></p>
+    <button type="button" class="join-go" id="join-done-btn" data-i18n="joinDoneBtn">العودة إلى القائمة</button>
+  </div>
+</dialog>
 
 <script>
 (() => {
@@ -951,6 +1029,16 @@ html[lang="ar"] .ename { line-height: 1.6; }
       dirFind: "صفِّ الدليل بالاسم", dirOpen: "افتح دليل المستثمرين",
       dirLead: (n, g) => "كل المستثمرين في هذه الأداة، وعددهم " + n + "، موزّعين على " + g + " فئات ومرتّبين أبجديًا داخل كل فئة. اختر اسمًا لترى مدى ملاءمته لشركتك.",
       dirAz: "مرتّبة أبجديًا", dirNone: "لا يوجد مستثمر بهذا الاسم في الدليل.", dirFit: "اعرض مدى ملاءمته لشركتك",
+      joinOpen: "انضم إلى المدار", joinCta: "تبني شركة ناشئة في السعودية؟ انضم إلى مجتمع مدار.",
+      joinEyebrow: "مجتمع مدار", joinTitle: "يهمّنا ما تبنيه", joinClose: "إغلاق",
+      joinLead: "اترك اسمك وبريدك الإلكتروني. مدار يبني مجتمعًا لمؤسسي الشركات الناشئة في السعودية، فيه طاولات مستديرة ولقاءات وحوارات تستحق وقتك.",
+      joinName: "الاسم", joinEmail: "البريد الإلكتروني", joinBuilding: "ماذا تبني؟ (اختياري)", joinBuildingPh: "سطر واحد يكفي",
+      joinProfile: "سنرفق معها ملف شركتك من المطابِق: ",
+      joinConsent: "بإرسال بياناتك توافق على أن يحفظها مدار ويتواصل معك بخصوص مجتمعه فقط، ويمكنك طلب حذفها في أي وقت.",
+      joinGo: "انضم إلى المدار", joinLater: "ليس الآن", joinSending: "جارٍ الإرسال…",
+      joinErrName: "اكتب اسمك.", joinErrEmail: "اكتب بريدًا إلكترونيًا صحيحًا.", joinErrSend: "تعذّر الإرسال. تحقّق من اتصالك وحاول مرة أخرى.",
+      joinDoneTitle: "أنت الآن في المدار", joinDoneBtn: "العودة إلى القائمة",
+      joinDoneBody: (n) => "شكرًا، " + n + ". سنتواصل معك قريبًا، وحتى ذلك الحين أكمل البحث عن مستثمريك.",
     },
     en: {
       title: "Saudi Fund Matcher",
@@ -1057,6 +1145,16 @@ html[lang="ar"] .ename { line-height: 1.6; }
       dirFind: "Filter by name", dirOpen: "Open the investor directory",
       dirLead: (n, g) => "Every one of the " + n + " investors in this tool, in " + g + " categories and A to Z within each. Select a name to see how it fits your startup.",
       dirAz: "A to Z", dirNone: "No investor by that name in the directory.", dirFit: "See how it fits your startup",
+      joinOpen: "Join the orbit", joinCta: "Building a startup in Saudi Arabia? Join the Madaar community.",
+      joinEyebrow: "The Madaar community", joinTitle: "We're interested in what you're building", joinClose: "Close",
+      joinLead: "Give us your name and email. Madaar is building a community of founders in Saudi Arabia, with roundtables, meetups and conversations worth your time.",
+      joinName: "Name", joinEmail: "Email", joinBuilding: "What are you building? (optional)", joinBuildingPh: "One line is plenty",
+      joinProfile: "We'll include your startup profile from the matcher: ",
+      joinConsent: "By sending this you agree that Madaar may store these details and contact you about its community only. You can ask for them to be deleted at any time.",
+      joinGo: "Join the orbit", joinLater: "Not now", joinSending: "Sending…",
+      joinErrName: "Add your name.", joinErrEmail: "Add a valid email address.", joinErrSend: "Couldn't send. Check your connection and try again.",
+      joinDoneTitle: "You're in the orbit", joinDoneBtn: "Back to the list",
+      joinDoneBody: (n) => "Thanks, " + n + ". We'll be in touch soon. Until then, keep finding your investors.",
     },
   };
 
@@ -1569,6 +1667,98 @@ html[lang="ar"] .ename { line-height: 1.6; }
     if (inDir) renderDirectory();
   }
 
+  /* ---------- Join the community ----------
+     Sign-ups go to an Airtable automation ("When webhook received" -> create record), so no Airtable key ever ships in
+     this page. The webhook sends no CORS headers, so the post is a form-encoded no-cors request: it arrives, the reply is
+     unreadable. Until JOIN_ENDPOINT holds the webhook address, the popup and its buttons stay off. */
+  const JOIN_ENDPOINT = "https://script.google.com/macros/s/AKfycbww3-D-jvlCwDxgC3y2iLfFTu8_0_efvXXFAeWASHVjHLI_jvIBTXMaErRsNDxw0JD2/exec";
+  const JOIN_KEY = "madaar-join";
+  const joinOn = /^https?:\/\//.test(JOIN_ENDPOINT);
+  const joinState = () => { try { return JSON.parse(localStorage.getItem(JOIN_KEY) || "null"); } catch (e) { return null; } };
+  const setJoin = (state) => { try { localStorage.setItem(JOIN_KEY, JSON.stringify({ state, at: Date.now() })); } catch (e) { /* convenience only */ } };
+  const joinSnoozed = () => { const s = joinState(); return !!s && (s.state === "joined" || Date.now() - s.at < 14 * 864e5); };
+  let joinShown = false;
+  try { joinShown = sessionStorage.getItem("madaar-join-shown") === "1"; } catch (e) { /* ignore */ }
+  let joinSource = "button", joinSent = false;
+  const dlg = $("join");
+  document.body.classList.toggle("join-off", !joinOn);
+  document.body.classList.toggle("joined", (joinState() || {}).state === "joined");
+
+  function profileBits(w, p) {
+    const money = (n) => (p.currency === "USD" ? "$" : "SAR ") + Math.round(n).toLocaleString("en-US");
+    return [w.ladder[p.stage] ? w.ladder[p.stage][0] : p.stage, w.sector[p.sector], money(p.raise), w.geoName[p.geo]].filter(Boolean);
+  }
+  function openJoin(source) {
+    if (!joinOn || dlg.open) return;
+    joinSource = source; joinSent = false;
+    const w = W(), p = readForm();
+    const pr = $("join-profile"); pr.replaceChildren(document.createTextNode(w.joinProfile));
+    const b = el("b"); profileBits(w, p).forEach((t, i) => { if (i) b.append(" · "); b.append(el("bdi", null, t)); }); pr.append(b);
+    $("join-form").hidden = false; $("join-done").hidden = true; $("join-err").hidden = true;
+    $("join-go").disabled = false; $("join-go").textContent = w.joinGo;
+    dlg.showModal();
+    setTimeout(() => $("join-name").focus(), 30);
+  }
+  function closeJoin(dismissed) {
+    if (dismissed && !joinSent) setJoin("dismissed");
+    if (dlg.open) dlg.close();
+  }
+  function maybeJoin(source) {
+    if (!joinOn || joinShown || joinSnoozed() || inDir || dlg.open) return;
+    joinShown = true;
+    try { sessionStorage.setItem("madaar-join-shown", "1"); } catch (e) { /* ignore */ }
+    openJoin(source);
+  }
+  const joinErr = (msg, field) => {
+    const e = $("join-err"); e.textContent = msg; e.hidden = false;
+    ["join-name", "join-email"].forEach((id) => $(id).removeAttribute("aria-invalid"));
+    if (field) { $(field).setAttribute("aria-invalid", "true"); $(field).focus(); }
+  };
+  $("join-form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const w = W();
+    const name = $("join-name").value.trim(), email = $("join-email").value.trim(), building = $("join-building").value.trim();
+    if (!name) return joinErr(w.joinErrName, "join-name");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return joinErr(w.joinErrEmail, "join-email");
+    $("join-err").hidden = true;
+    const done = () => {
+      joinSent = true; setJoin("joined"); document.body.classList.add("joined");
+      $("join-done-body").textContent = W().joinDoneBody(name);
+      $("join-form").hidden = true; $("join-done").hidden = false; $("join-done-title").focus();
+    };
+    if ($("join-hp").value) return done();   // a bot filled the hidden field: thank it, send nothing
+    const p = readForm(), en = L.en;
+    const top = [...document.querySelectorAll("article.card .name h3")].slice(0, 3).map((h) => h.innerText.trim());
+    const data = {
+      name, email, building,
+      sector: en.sector[p.sector] || p.sector, stage: en.ladder[p.stage] ? en.ladder[p.stage][0] : p.stage,
+      round_size: String(p.raise), currency: p.currency,
+      round_usd: String(Math.round(p.currency === "USD" ? p.raise : p.raise / SAR_PER_USD)),
+      based_in: en.geoName[p.geo] || p.geo, business_model: en["m_" + p.model] || p.model, revenue: en["t_" + p.traction] || p.traction,
+      wants_hands_on: p.handson ? "yes" : "no", solo_founder: p.solo ? "yes" : "no", needs_sharia: p.sharia ? "yes" : "no",
+      top_matches: top.join(" | "), language: lang, source: joinSource,
+      page: location.origin + location.pathname, submitted_at: new Date().toISOString(),
+    };
+    const go = $("join-go"); go.disabled = true; go.textContent = w.joinSending;
+    fetch(JOIN_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(data), keepalive: true })
+      .then(done)
+      .catch(() => { go.disabled = false; go.textContent = W().joinGo; joinErr(W().joinErrSend); });
+  });
+  $("join-later").addEventListener("click", () => closeJoin(true));
+  $("join-close").addEventListener("click", () => closeJoin(true));
+  $("join-done-btn").addEventListener("click", () => closeJoin(false));
+  dlg.addEventListener("cancel", () => { if (!joinSent) setJoin("dismissed"); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) closeJoin(true); });   // a click on the backdrop
+  document.querySelectorAll(".join-open").forEach((b) => b.addEventListener("click", () => openJoin(b.dataset.join || "button")));
+  // ask only after real engagement: 25 seconds on the page plus a change to the profile or a scroll through the shortlist,
+  // or a moment after the visitor opens an investor's site
+  const joinT0 = Date.now(); let engaged = false;
+  const engagedCheck = () => { if (engaged && Date.now() - joinT0 >= 25000) maybeJoin("auto"); };
+  $("profile").addEventListener("input", () => { engaged = true; engagedCheck(); });
+  window.addEventListener("scroll", () => { if (!engaged && window.scrollY > 1400) { engaged = true; engagedCheck(); } }, { passive: true });
+  setTimeout(engagedCheck, 25500);
+  document.addEventListener("click", (e) => { if (e.target.closest("a.ext, a.apply, .name h3 a")) setTimeout(() => maybeJoin("investor-link"), 1500); });
+
   /* ---------- Boot ---------- */
   applyStatic();
   let saved = null;
@@ -1606,6 +1796,5 @@ html[lang="ar"] .ename { line-height: 1.6; }
 })();
 </script>
 
-</body></html>
 </body>
 </html>

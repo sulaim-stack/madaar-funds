@@ -15,6 +15,22 @@
 <meta property="og:image" content="https://funds.madaar.co/header.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* the form keeps its title in place and scrolls its own fields, so every field stays reachable beside a long list */
+@media (min-width: 881px) {
+  .profile { display: flex; flex-direction: column; max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); }
+  .profile > h2, .profile > .sub { flex: none; }
+  .profile-scroll {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    margin-inline: -22px; padding: 4px 22px 22px;
+    scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 26px), transparent 100%);
+  }
+  .profile-scroll::-webkit-scrollbar { width: 6px; }
+  .profile-scroll::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
+}
+</style></head><body>
 <script>
 (function () {
   var l = "ar";
@@ -34,47 +50,34 @@
    Didone) for headlines and numbers, Source Serif 4 for reading text; Amiri and Noto Naskh Arabic carry the same feel in Arabic.
    Dark mode turns the paper into night sky. */
 :root {
-  --bg: #ece5d6;
-  --surface: #f7f2e7;
-  --ink: #17130d;
-  --ink-2: #5e5545;
-  --line: #d3c8b2;
-  --line-strong: #b9ab90;
-  --accent: #8a5d0f;
-  --accent-soft: #efe0bd;
-  --gold: #8a5d0f;
-  --gold-soft: #efe0bd;
-  --warn: #9a2e1c;
-  --warn-soft: #f3ddd3;
-  --muted-soft: #e4dccb;
-  --ok: #2f6a47;
-  --ok-soft: #dde9de;
+  /* one look only: the night sky of the engravings */
+  --bg: #0a0b09;
+  --surface: #141310;
+  --ink: #ede5d3;
+  --ink-2: #a9a08d;
+  --line: #2d2922;
+  --line-strong: #4a4336;
+  --accent: #d6a54a;
+  --accent-soft: #2e2512;
+  --gold: #d6a54a;
+  --gold-soft: #2e2512;
+  --warn: #e38b72;
+  --warn-soft: #351c15;
+  --muted-soft: #1e1b16;
+  --ok: #8cc5a0;
+  --ok-soft: #15281c;
   --night: #060807;
   --hero-ink: #f1eadb;
   --hero-ink-2: #b8ad97;
   --hero-brass: #d6a54a;
   --hero-line: rgba(241, 234, 219, 0.18);
-  --shadow: 0 1px 0 rgba(23, 19, 13, 0.06);
+  --shadow: none;
   --radius: 4px;
   --f-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
   --f-label: "Source Serif 4", Georgia, serif;
   --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b0a08; --surface: #141210; --ink: #ede5d3; --ink-2: #a9a08d; --line: #2d2922; --line-strong: #4a4336;
-    --accent: #d6a54a; --accent-soft: #2e2512; --gold: #d6a54a; --gold-soft: #2e2512;
-    --warn: #e38b72; --warn-soft: #351c15; --muted-soft: #1e1b16; --ok: #8cc5a0; --ok-soft: #15281c;
-    --shadow: none; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b0a08; --surface: #141210; --ink: #ede5d3; --ink-2: #a9a08d; --line: #2d2922; --line-strong: #4a4336;
-  --accent: #d6a54a; --accent-soft: #2e2512; --gold: #d6a54a; --gold-soft: #2e2512;
-  --warn: #e38b72; --warn-soft: #351c15; --muted-soft: #1e1b16; --ok: #8cc5a0; --ok-soft: #15281c;
-  --shadow: none; color-scheme: dark;
+  color-scheme: dark;
 }
 html[lang="ar"] {
   --f-display: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
@@ -553,7 +556,7 @@ html[dir="rtl"] .divider i { transform: scaleX(-1); }
 @media (min-width: 1440px) {
   .drift {
     display: block; position: fixed; z-index: 0; pointer-events: none;
-    background: var(--ink); opacity: 0.13;
+    background: var(--ink); opacity: 0.2;
     -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
   }
   .drift.arc { top: 14vh; inset-inline-start: -150px; width: 400px; height: 492px; -webkit-mask-image: url("plates/drift-arc.png"); mask-image: url("plates/drift-arc.png"); }
@@ -561,8 +564,6 @@ html[dir="rtl"] .divider i { transform: scaleX(-1); }
   html[dir="rtl"] .drift { transform: scaleX(-1); }
   .wrap, .horizon { position: relative; z-index: 1; }
 }
-@media (min-width: 1440px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .drift { opacity: 0.2; } }
-:root[data-theme="dark"] .drift { opacity: 0.2; }
 
 /* an interlude plate, the ringed system in orbit, opens the "worth a conversation" group */
 .interlude {
@@ -586,6 +587,91 @@ html[dir="rtl"] .interlude { background-position: center 48%; }
 @media (max-width: 520px) { .disclaimer .plate { float: none; width: 100%; margin: 0 0 14px; } }
 .profile { top: calc(env(safe-area-inset-top, 0px) + 50px); }
 @media (max-width: 880px) { .profile { position: relative; top: auto; margin-top: 30px; } } /* keep the medallion anchored to its panel when the panel stops being sticky */
+
+/* ---------- Header counts open the directory ---------- */
+a.stat { color: inherit; text-decoration: none; display: block; }
+a.stat span { text-decoration: underline dotted; text-decoration-color: rgba(241, 234, 219, 0.4); text-underline-offset: 5px; }
+a.stat:hover b { color: var(--hero-brass); }
+a.stat:hover span { color: var(--hero-ink); text-decoration-style: solid; text-decoration-color: var(--hero-brass); }
+a.stat:focus-visible { outline-color: var(--hero-brass); outline-offset: 6px; }
+
+/* ---------- Directory: the atlas index ---------- */
+#dir { display: none; }
+body.dir-mode #dir { display: block; }
+body.dir-mode .hero, body.dir-mode #matcher { display: none; }
+
+.dirhead { position: relative; background: var(--night); color: var(--hero-ink); overflow: hidden; isolation: isolate; }
+.dirhead-art {
+  position: absolute; top: 0; bottom: 0; inset-inline-end: 0; width: min(58vw, 760px); z-index: -1;
+  background: var(--night) url("header.jpg") center 38% / cover no-repeat;
+}
+.dirhead-art::after { content: ""; position: absolute; inset: 0; }
+html[dir="ltr"] .dirhead-art::after { background: linear-gradient(to right, var(--night) 0%, rgba(6, 8, 7, 0.6) 30%, rgba(6, 8, 7, 0.1) 70%); }
+html[dir="rtl"] .dirhead-art::after { background: linear-gradient(to left, var(--night) 0%, rgba(6, 8, 7, 0.6) 30%, rgba(6, 8, 7, 0.1) 70%); }
+.dirhead-in {
+  max-width: 1240px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 34px; display: grid; gap: 26px;
+}
+.dir-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.back { color: var(--hero-ink-2); font-size: 0.92rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.back:hover { color: var(--hero-brass); }
+.back svg { width: 14px; height: 14px; }
+html[dir="rtl"] .back svg { transform: scaleX(-1); }
+.dirhead h1 { font-size: clamp(2.4rem, 5.4vw, 4.2rem); line-height: 1; font-weight: 800; font-variation-settings: "opsz" 96; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6); }
+html[lang="ar"] .dirhead h1 { line-height: 1.35; font-weight: 700; }
+.dirhead .lead { margin-top: 16px; max-width: 52ch; }
+.dirhead-copy { max-width: min(620px, 62%); }
+@media (max-width: 860px) {
+  .dirhead-art { width: 100%; opacity: 0.4; }
+  .dirhead-copy { max-width: none; }
+}
+
+.dirbar {
+  position: sticky; top: 0; z-index: 5; background: var(--bg);
+  border-bottom: 1px solid var(--line-strong);
+}
+.dirbar-in {
+  max-width: 1240px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 8px 18px;
+}
+.dirbar .tabs { border-bottom: 0; flex: 1 1 auto; min-width: 0; }
+.dirbar a.tab { text-decoration: none; }
+.dirbar .search { width: 220px; flex: none; min-height: 38px; padding: 6px 12px; background: var(--surface); }
+@media (max-width: 720px) { .dirbar-in { flex-wrap: wrap; padding-block: 10px 0; } .dirbar .search { width: 100%; order: -1; } }
+
+.dir-body { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 30px 56px; }
+.dsec { scroll-margin-top: 84px; margin-bottom: 44px; }
+.dsec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 3px double var(--line-strong); padding-bottom: 8px; margin-bottom: 20px; }
+.dsec-head h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.dsec-head b { font-family: "Bodoni Moda", Georgia, serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
+.dsec-head small { margin-inline-start: auto; font-size: 0.84rem; color: var(--ink-2); font-style: italic; }
+html[lang="ar"] .dsec-head small { font-style: normal; }
+.letters { columns: 270px; column-gap: 36px; column-rule: 1px solid var(--line); }
+.lblock { margin-bottom: 18px; }
+.lt { break-after: avoid; }
+.entry { break-inside: avoid; }
+@media (max-width: 720px) { .dsec { scroll-margin-top: 124px; } }
+.lt { display: flex; align-items: center; gap: 10px; font-family: "Bodoni Moda", "Amiri", Georgia, serif; font-size: 1.5rem; font-weight: 700; line-height: 1.1; color: var(--accent); margin-bottom: 6px; }
+.lt::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.lblock ul { list-style: none; margin: 0; padding: 0; }
+.entry { padding: 5px 0 6px; border-bottom: 1px dotted var(--line); }
+.entry:last-child { border-bottom: 0; }
+.entry-top { display: flex; align-items: baseline; gap: 8px; }
+.ename {
+  background: none; border: 0; padding: 0; text-align: start; cursor: pointer;
+  font-family: var(--f-display); font-weight: 700; font-size: 1.04rem; line-height: 1.3; color: var(--ink);
+}
+html[lang="ar"] .ename { line-height: 1.6; }
+.ename:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.entry-top a.ext { margin-inline-start: auto; border-bottom: 0; color: var(--ink-2); padding: 2px; }
+.entry-top a.ext:hover { color: var(--accent); }
+.entry-top a.ext svg { width: 11px; height: 11px; }
+.emeta { font-size: 0.82rem; color: var(--ink-2); line-height: 1.45; }
+.emeta .st-quiet { color: var(--accent); }
+.emeta .st-unclear, .emeta .st-paused { color: var(--warn); }
+.dir-none { color: var(--ink-2); font-style: italic; text-align: center; padding: 24px 0; }
 </style>
 
 </head>
@@ -610,12 +696,37 @@ html[dir="rtl"] .interlude { background-position: center 48%; }
   </div>
 </header>
 
-<div class="wrap">
+<main id="dir" aria-labelledby="dir-title">
+  <header class="dirhead">
+    <div class="dirhead-art" aria-hidden="true"></div>
+    <div class="dirhead-in">
+      <div class="dir-top">
+        <a href="#" class="back" id="dir-back"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M8.5 2.5L4 7l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="dirBack">العودة إلى المطابِق</span></a>
+        <button type="button" class="lang" id="lang-toggle-dir"></button>
+      </div>
+      <div class="dirhead-copy">
+        <span class="eyebrow" data-i18n="eyebrow">الاستثمار الجريء في السعودية</span>
+        <h1 id="dir-title" data-i18n="dirTitle" style="margin-top:14px">دليل المستثمرين</h1>
+        <p class="lead" id="dir-lead"></p>
+      </div>
+    </div>
+  </header>
+  <nav class="dirbar" aria-label="Categories" data-i18n-aria="dirNav">
+    <div class="dirbar-in">
+      <div class="tabs" id="dir-tabs"></div>
+      <input type="search" class="search" id="dir-find" data-i18n-ph="dirFind" aria-label="Filter by name" data-i18n-aria="dirFind">
+    </div>
+  </nav>
+  <div class="dir-body" id="dir-body"></div>
+</main>
+
+<div class="wrap" id="matcher">
   <div class="grid">
     <form class="profile" id="profile" autocomplete="off">
       <div class="plate round medallion" aria-hidden="true"></div>
       <h2 data-i18n="yourStartup">شركتك الناشئة</h2>
       <p class="sub" data-i18n="liveNote">تُحدَّث النتائج مع كل تعديل.</p>
+      <div class="profile-scroll">
       <span class="example" id="example-tag" data-i18n="example">مثال: شركة ناشئة في برمجيات الأعمال بالرياض، في مرحلة البذرة</span>
 
       <div class="field">
@@ -680,6 +791,7 @@ html[dir="rtl"] .interlude { background-position: center 48%; }
       </div>
 
       <button type="button" class="reset" id="reset" data-i18n="reset">العودة إلى المثال</button>
+      </div>
     </form>
 
     <section class="results" aria-live="polite">
@@ -835,6 +947,10 @@ html[dir="rtl"] .interlude { background-position: center 48%; }
         "جُمعت بيانات المستثمرين من مواقعهم والتغطيات الإعلامية الحديثة في نوفمبر وديسمبر 2026. تحقق من موقع المستثمر قبل تقديم عرضك، فالتركيز وأحجام الشيكات قد تتغير من صندوق إلى الذي يليه.",
       ],
       money: { K: "ألف", M: "مليون", B: "مليار" },
+      dirTitle: "دليل المستثمرين", dirBack: "العودة إلى المطابِق", dirNav: "فئات المستثمرين",
+      dirFind: "صفِّ الدليل بالاسم", dirOpen: "افتح دليل المستثمرين",
+      dirLead: (n, g) => "كل المستثمرين في هذه الأداة، وعددهم " + n + "، موزّعين على " + g + " فئات ومرتّبين أبجديًا داخل كل فئة. اختر اسمًا لترى مدى ملاءمته لشركتك.",
+      dirAz: "مرتّبة أبجديًا", dirNone: "لا يوجد مستثمر بهذا الاسم في الدليل.", dirFit: "اعرض مدى ملاءمته لشركتك",
     },
     en: {
       title: "Saudi Fund Matcher",
@@ -937,6 +1053,10 @@ html[dir="rtl"] .interlude { background-position: center 48%; }
         "Investor details come from their own sites and recent coverage, gathered in November and December 2026. Check the investor's site before you pitch: focus and check sizes can change from one fund to the next.",
       ],
       money: { K: "K", M: "M", B: "B" },
+      dirTitle: "Investor directory", dirBack: "Back to the matcher", dirNav: "Investor categories",
+      dirFind: "Filter by name", dirOpen: "Open the investor directory",
+      dirLead: (n, g) => "Every one of the " + n + " investors in this tool, in " + g + " categories and A to Z within each. Select a name to see how it fits your startup.",
+      dirAz: "A to Z", dirNone: "No investor by that name in the directory.", dirFit: "See how it fits your startup",
     },
   };
 
@@ -1005,16 +1125,19 @@ html[dir="rtl"] .interlude { background-position: center 48%; }
     document.querySelectorAll("[data-i18n]").forEach((n) => { const v = W()[n.dataset.i18n]; if (typeof v === "string") n.textContent = v; });
     document.querySelectorAll("[data-i18n-ph]").forEach((n) => { n.placeholder = W()[n.dataset.i18nPh]; });
     document.querySelectorAll("[data-i18n-aria]").forEach((n) => { const v = W()[n.dataset.i18nAria]; if (v) n.setAttribute("aria-label", v); });
-    const b = $("lang-toggle");
-    b.replaceChildren(el("span", null, W().langBtn));
-    b.firstChild.setAttribute("lang", W().langBtnLang);
-    b.setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    for (const b of [$("lang-toggle"), $("lang-toggle-dir")]) {
+      b.replaceChildren(el("span", null, W().langBtn));
+      b.firstChild.setAttribute("lang", W().langBtnLang);
+      b.setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    }
     $("stamp").textContent = ready ? W().gathered : "";
     const stats = $("stats"); stats.replaceChildren();
     if (ready) {
+      // each count opens the directory: the total at the top, a category count at that category
       const count = (k) => (k === "all" ? FUNDS.length : FUNDS.filter((f) => f.kind === k).length);
       for (const k of ["all", "vc", "family_office", "cvc"]) {
-        const s = el("div", "stat"); s.append(el("b", null, String(count(k))), el("span", null, W().statLabels[k])); stats.append(s);
+        const s = el("a", "stat"); s.href = k === "all" ? "#directory" : "#directory-" + k; s.title = W().dirOpen;
+        s.append(el("b", null, String(count(k))), el("span", null, W().statLabels[k])); stats.append(s);
       }
     }
     const m = $("method"); m.replaceChildren();
@@ -1338,6 +1461,102 @@ html[dir="rtl"] .interlude { background-position: center 48%; }
     if (shown.length) { const fin = el("div", "finis"); fin.setAttribute("aria-hidden", "true"); fin.append(el("i")); list.append(fin); }
   }
 
+  /* ---------- Directory: every investor, by category, A to Z ---------- */
+  const DIR_GROUPS = GROUPS.filter((g) => g.kinds);
+  const letterOf = (s) => {
+    const c = norm(s.trim()).replace(/^[^\p{L}\p{N}]+/u, "").charAt(0);
+    if (!c) return "#";
+    if (/\p{N}/u.test(c)) return "#";
+    return c.toUpperCase();
+  };
+  function renderDirectory() {
+    const w = W();
+    const body = $("dir-body");
+    const tabs = $("dir-tabs");
+    tabs.replaceChildren();
+    body.replaceChildren();
+    if (!ready) { $("dir-lead").textContent = ""; body.append(el("p", "empty loading", w.loading)); return; }
+    const groups = DIR_GROUPS.map((g) => ({ g, items: FUNDS.filter((f) => inGroup(f, g)) })).filter((x) => x.items.length);
+    $("dir-lead").textContent = w.dirLead(FUNDS.length, groups.length);
+    const coll = new Intl.Collator(lang === "ar" ? "ar" : "en", { sensitivity: "base", numeric: true });
+    const q = norm($("dir-find").value.trim());
+    let any = false;
+    for (const { g, items } of groups) {
+      const shown = items
+        .filter((f) => !q || norm(f.name + " " + (f.name_ar || "") + " " + (f.aka || "")).includes(q))
+        .sort((a, b) => coll.compare(displayName(a), displayName(b)));
+      const t = el("a", "tab"); t.href = "#directory-" + g.key;
+      t.append(document.createTextNode(w.tabs[g.key]), el("b", null, String(q ? shown.length : items.length)));
+      tabs.append(t);
+      if (!shown.length) continue;
+      any = true;
+      const mixed = g.kinds.length > 1;
+      const sec = el("section", "dsec"); sec.id = "directory-" + g.key;
+      const head = el("div", "dsec-head");
+      head.append(el("h2", null, w.tabs[g.key]), el("b", null, String(shown.length)), el("small", null, w.dirAz));
+      sec.append(head);
+      const cols = el("div", "letters");
+      let block = null, cur = null;
+      for (const f of shown) {
+        const lt = letterOf(displayName(f));
+        if (lt !== cur) {
+          cur = lt;
+          const b = el("div", "lblock"); b.append(el("div", "lt", lt)); block = el("ul"); b.append(block); cols.append(b);
+        }
+        const li = el("li", "entry");
+        const top = el("div", "entry-top");
+        const nb = el("button", "ename", displayName(f)); nb.type = "button"; nb.title = w.dirFit; nb.dir = "auto";
+        nb.addEventListener("click", () => openInMatcher(f));
+        top.append(nb);
+        const link = pageLinks(f, w)[0];
+        const a = el("a", "ext"); a.href = link.href; a.target = "_blank"; a.rel = "noopener"; a.title = link.label; a.setAttribute("aria-label", link.label + ": " + f.name);
+        a.insertAdjacentHTML("beforeend", ICON_EXT); top.append(a);
+        li.append(top);
+        const meta = el("div", "emeta");
+        const bits = [];
+        if (lang === "ar" && f.name_ar) bits.push(el("bdi", null, f.name));
+        if (mixed) bits.push(document.createTextNode(w.kind[f.kind] || f.kind));
+        const hq = tx(f, "hq"); if (hq) bits.push(el("bdi", null, hq));
+        if (f.inactive) bits.push(el("span", "st-paused", w.level.paused));
+        else if (f.status && f.status !== "active" && w.statusName[f.status]) bits.push(el("span", "st-" + f.status, w.statusName[f.status]));
+        bits.forEach((n, i) => { if (i) meta.append(" · "); meta.append(n); });
+        if (bits.length) li.append(meta);
+        block.append(li);
+      }
+      sec.append(cols);
+      body.append(sec);
+    }
+    if (!any) body.append(el("p", "dir-none", w.dirNone));
+  }
+
+  // From the directory back into the matcher, showing just that investor's card ranked for the founder's profile
+  let afterRoute = null;
+  function openInMatcher(f) {
+    $("find").value = f.name;
+    tab = "all";
+    $("tabs").querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === tab)));
+    afterRoute = () => { const bar = document.querySelector(".listbar"); if (bar) bar.scrollIntoView({ block: "start" }); };
+    location.hash = "match";
+  }
+
+  let inDir = false;
+  function route() {
+    const h = location.hash;
+    const dir = h === "#directory" || h.startsWith("#directory-");
+    const was = inDir;
+    inDir = dir;
+    document.body.classList.toggle("dir-mode", dir);
+    if (dir) {
+      renderDirectory();
+      const target = h.startsWith("#directory-") ? document.getElementById(h.slice(1)) : null;
+      requestAnimationFrame(() => { if (target) target.scrollIntoView({ block: "start" }); else if (!was) window.scrollTo(0, 0); });
+    } else {
+      render();
+      const go = afterRoute; afterRoute = null;
+      requestAnimationFrame(() => { if (go) go(); else if (was) window.scrollTo(0, 0); });
+    }
+  }
+
   function setLang(l) {
     lang = l;
     document.documentElement.lang = l;
@@ -1347,6 +1566,7 @@ html[dir="rtl"] .interlude { background-position: center 48%; }
     applyStatic();
     writeForm(p);
     render();
+    if (inDir) renderDirectory();
   }
 
   /* ---------- Boot ---------- */
@@ -1366,8 +1586,10 @@ html[dir="rtl"] .interlude { background-position: center 48%; }
   });
   $("reset").addEventListener("click", () => { writeForm(EXAMPLE); render(); });
   $("lang-toggle").addEventListener("click", () => setLang(lang === "ar" ? "en" : "ar"));
-  window.addEventListener("hashchange", () => { if (location.hash === "#en" || location.hash === "#ar") setLang(location.hash.slice(1)); });
-  render();
+  $("lang-toggle-dir").addEventListener("click", () => setLang(lang === "ar" ? "en" : "ar"));
+  $("dir-find").addEventListener("input", renderDirectory);
+  window.addEventListener("hashchange", () => { if (location.hash === "#en" || location.hash === "#ar") setLang(location.hash.slice(1)); else route(); });
+  route();
   $("list").replaceChildren(el("p", "empty loading", W().loading));
   fetch("funds-data.json")
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -1378,10 +1600,12 @@ html[dir="rtl"] .interlude { background-position: center 48%; }
       applyStatic();
       writeForm(p);
       render();
+      if (inDir) { inDir = false; route(); }
     })
-    .catch(() => { $("list").replaceChildren(el("p", "empty", W().loadFail)); });
+    .catch(() => { $("list").replaceChildren(el("p", "empty", W().loadFail)); $("dir-body").replaceChildren(el("p", "empty", W().loadFail)); });
 })();
 </script>
 
+</body></html>
 </body>
 </html>

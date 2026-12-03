@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saudi Fund Matcher · مُطابِق المستثمرين</title>
+<meta name="description" content="Describe your startup and get a ranked shortlist of the investors active in Saudi Arabia that back companies like yours, with the reasons behind each match.">
+<meta name="theme-color" content="#060807">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060807'/%3E%3Ccircle cx='30' cy='34' r='15' fill='%23ede5d3'/%3E%3Cellipse cx='30' cy='34' rx='26' ry='7' fill='none' stroke='%23d6a54a' stroke-width='3' transform='rotate(-18 30 34)'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://funds.madaar.co/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funds.madaar.co/">
+<meta property="og:title" content="Saudi Fund Matcher · مُطابِق المستثمرين">
+<meta property="og:description" content="Describe your startup and get a ranked shortlist of the investors active in Saudi Arabia that back companies like yours, with the reasons behind each match.">
+<meta property="og:image" content="https://funds.madaar.co/header.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<script>
+(function () {
+  var l = "ar";
+  try { l = localStorage.getItem("fund-matcher-lang") || "ar"; } catch (e) { l = "ar"; }
+  if (location.hash === "#en") l = "en";
+  if (location.hash === "#ar") l = "ar";
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400..700&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Celestial atlas. The header is the engraving itself, set on its own night-black sky; the workspace below reads like a printed
+   atlas plate: parchment paper, lamp-black ink, hairline and double rules, brass for what matters. Bodoni Moda (a 19th-century
+   Didone) for headlines and numbers, Source Serif 4 for reading text; Amiri and Noto Naskh Arabic carry the same feel in Arabic.
+   Dark mode turns the paper into night sky. */
+:root {
+  --bg: #ece5d6;
+  --surface: #f7f2e7;
+  --ink: #17130d;
+  --ink-2: #5e5545;
+  --line: #d3c8b2;
+  --line-strong: #b9ab90;
+  --accent: #8a5d0f;
+  --accent-soft: #efe0bd;
+  --gold: #8a5d0f;
+  --gold-soft: #efe0bd;
+  --warn: #9a2e1c;
+  --warn-soft: #f3ddd3;
+  --muted-soft: #e4dccb;
+  --ok: #2f6a47;
+  --ok-soft: #dde9de;
+  --night: #060807;
+  --hero-ink: #f1eadb;
+  --hero-ink-2: #b8ad97;
+  --hero-brass: #d6a54a;
+  --hero-line: rgba(241, 234, 219, 0.18);
+  --shadow: 0 1px 0 rgba(23, 19, 13, 0.06);
+  --radius: 4px;
+  --f-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-label: "Source Serif 4", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0a08; --surface: #141210; --ink: #ede5d3; --ink-2: #a9a08d; --line: #2d2922; --line-strong: #4a4336;
+    --accent: #d6a54a; --accent-soft: #2e2512; --gold: #d6a54a; --gold-soft: #2e2512;
+    --warn: #e38b72; --warn-soft: #351c15; --muted-soft: #1e1b16; --ok: #8cc5a0; --ok-soft: #15281c;
+    --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0a08; --surface: #141210; --ink: #ede5d3; --ink-2: #a9a08d; --line: #2d2922; --line-strong: #4a4336;
+  --accent: #d6a54a; --accent-soft: #2e2512; --gold: #d6a54a; --gold-soft: #2e2512;
+  --warn: #e38b72; --warn-soft: #351c15; --muted-soft: #1e1b16; --ok: #8cc5a0; --ok-soft: #15281c;
+  --shadow: none; color-scheme: dark;
+}
+html[lang="ar"] {
+  --f-display: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+  --f-body: "Noto Naskh Arabic", "Amiri", Tahoma, serif;
+  --f-label: "Noto Naskh Arabic", "Amiri", Tahoma, serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+html[lang="ar"] body { font-size: 16px; line-height: 1.85; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { letter-spacing: 0; line-height: 1.45; }
+h2 { font-size: 1.2rem; }
+a { color: var(--accent); text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* engraver's small caps for labels */
+.smallcaps, .eyebrow, .field > label, .field > .label, .facts dt, .stat span, .tally span, .score span {
+  font-family: var(--f-label);
+}
+
+/* ---------- Header: the engraving on its own night sky ---------- */
+.hero { position: relative; background: var(--night); color: var(--hero-ink); overflow: hidden; isolation: isolate; }
+.hero-art {
+  position: absolute; top: 0; bottom: 0; inset-inline-end: 0;
+  width: min(68vw, 940px);
+  background: var(--night) url("header.jpg") center 30% / cover no-repeat;
+  z-index: -1;
+}
+/* fade the plate into the sky on its inner edge and at the foot, so the copy sits on black */
+.hero-art::after { content: ""; position: absolute; inset: 0; }
+html[dir="ltr"] .hero-art::after {
+  background:
+    linear-gradient(to right, var(--night) 0%, rgba(6, 8, 7, 0.55) 22%, rgba(6, 8, 7, 0) 48%),
+    linear-gradient(to top, var(--night) 0%, rgba(6, 8, 7, 0) 30%);
+}
+html[dir="rtl"] .hero-art::after {
+  background:
+    linear-gradient(to left, var(--night) 0%, rgba(6, 8, 7, 0.55) 22%, rgba(6, 8, 7, 0) 48%),
+    linear-gradient(to top, var(--night) 0%, rgba(6, 8, 7, 0) 30%);
+}
+.hero-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-block: 26px 34px;
+  min-height: clamp(560px, 82vh, 760px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 28px;
+}
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.eyebrow {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--hero-brass);
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: 0.7; }
+html[lang="ar"] .eyebrow { font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.hero-copy { align-self: center; max-width: min(560px, 48%); }
+.hero h1 {
+  font-size: clamp(2.8rem, 6.6vw, 5.6rem);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 96;
+  color: var(--hero-ink);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+}
+html[lang="ar"] .hero h1 { font-size: clamp(2.8rem, 6.4vw, 5.2rem); line-height: 1.35; font-weight: 700; }
+.lead {
+  margin: 22px 0 0;
+  font-size: 1.16rem; line-height: 1.6;
+  font-style: italic;
+  color: var(--hero-ink-2);
+  max-width: 44ch;
+  padding-top: 18px;
+  border-top: 1px solid var(--hero-line);
+}
+html[lang="ar"] .lead { font-style: normal; font-size: 1.14rem; line-height: 1.9; }
+.hero-foot { display: grid; gap: 12px; }
+.stats {
+  display: flex; flex-wrap: wrap; gap: 14px 48px;
+  border-top: 3px double var(--hero-line);
+  padding-top: 18px;
+}
+.stats:empty { display: none; }
+.stat b {
+  display: block;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: 2.5rem; font-weight: 700; line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--hero-ink);
+}
+.stat:first-child b { color: var(--hero-brass); }
+.stat span { font-size: 0.86rem; color: var(--hero-ink-2); letter-spacing: 0.04em; }
+.stamp { font-size: 0.8rem; color: var(--hero-ink-2); font-style: italic; }
+html[lang="ar"] .stamp { font-style: normal; }
+.stamp span:not(:empty)::after { content: " · "; font-style: normal; }
+.disc-link { color: var(--hero-ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(241, 234, 219, 0.35); }
+.disc-link:hover { color: var(--hero-ink); }
+.lang {
+  font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--hero-ink);
+  background: rgba(6, 8, 7, 0.5);
+  border: 1px solid rgba(241, 234, 219, 0.35);
+  border-radius: var(--radius);
+  padding: 7px 18px;
+  cursor: pointer;
+}
+.lang:hover { border-color: var(--hero-brass); color: var(--hero-brass); }
+.lang:focus-visible { outline-color: var(--hero-brass); }
+.lang [lang="ar"] { font-family: "Noto Naskh Arabic", "Amiri", Tahoma, serif; }
+.lang [lang="en"] { font-family: "Source Serif 4", Georgia, serif; }
+
+/* narrow screens: the plate on top, the copy beneath it */
+@media (max-width: 860px) {
+  .hero-art { position: relative; inset: auto; width: 100%; height: min(82vw, 470px); z-index: 0; background-position: center 0%; }
+  html[dir="ltr"] .hero-art::after, html[dir="rtl"] .hero-art::after {
+    background: linear-gradient(to bottom, rgba(6, 8, 7, 0.55) 0%, rgba(6, 8, 7, 0) 22%, rgba(6, 8, 7, 0) 62%, var(--night) 100%);
+  }
+  .hero-in { min-height: 0; padding-top: 0; margin-top: -72px; position: relative; z-index: 1; }
+  .hero-top { position: absolute; top: calc(-1 * min(82vw, 470px) + 88px); left: max(20px, env(safe-area-inset-left, 0px)); right: max(20px, env(safe-area-inset-right, 0px)); }
+  .hero-copy { max-width: none; }
+  .stats { gap: 12px 30px; }
+  .stat b { font-size: 2rem; }
+}
+
+/* ---------- Workspace: a printed atlas plate ---------- */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 36px 72px;
+}
+.grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 880px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.profile {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  outline: 1px solid var(--line);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+  padding: 24px 22px;
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 20px);
+  box-shadow: var(--shadow);
+}
+@media (max-width: 880px) { .profile { position: static; } }
+.profile h2 { font-size: 1.45rem; margin-bottom: 2px; }
+.profile .sub { color: var(--ink-2); font-size: 0.9rem; font-style: italic; margin: 0 0 16px; }
+html[lang="ar"] .profile .sub { font-style: normal; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.field > label, .field > .label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+html[lang="ar"] .field > label, html[lang="ar"] .field > .label { font-size: 0.92rem; letter-spacing: 0; text-transform: none; }
+select, input[type="number"], input[type="search"] {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 9px 11px;
+  min-height: 44px;
+}
+select:hover, input:hover { border-color: var(--ink-2); }
+.money { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 8px; }
+.money input { font-variant-numeric: lining-nums tabular-nums; direction: ltr; text-align: start; }
+html[dir="rtl"] .money input { text-align: right; }
+.hint { font-size: 0.82rem; color: var(--ink-2); font-style: italic; }
+html[lang="ar"] .hint { font-style: normal; }
+
+.ladder { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; }
+.ladder input { position: absolute; opacity: 0; pointer-events: none; }
+.ladder label {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  text-align: center;
+  font-size: 0.8rem; font-weight: 600; line-height: 1.2;
+  padding: 9px 2px;
+  min-height: 58px;
+  background: var(--bg);
+  border-inline-start: 1px solid var(--line-strong);
+  cursor: pointer;
+}
+.ladder label:first-of-type { border-inline-start: 0; }
+html[lang="ar"] .ladder label { font-size: 0.8rem; line-height: 1.4; }
+.ladder label b { font-weight: 400; font-size: 0.7rem; font-style: italic; color: var(--ink-2); }
+html[lang="ar"] .ladder label b { font-style: normal; }
+.ladder input:checked + label { background: var(--ink); color: var(--surface); }
+.ladder input:checked + label b { color: color-mix(in srgb, var(--surface) 75%, transparent); }
+.ladder input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.toggles { display: flex; flex-direction: column; gap: 9px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.94rem; cursor: pointer; }
+.check input { margin-top: 4px; accent-color: var(--ink); width: 16px; height: 16px; flex: none; }
+html[lang="ar"] .check input { margin-top: 7px; }
+.reset { background: none; border: 0; padding: 0; color: var(--ink-2); font-size: 0.88rem; font-style: italic; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+html[lang="ar"] .reset { font-style: normal; }
+.example { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: var(--radius); padding: 3px 10px; margin-bottom: 14px; }
+
+.results { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.brief {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-top: 3px double var(--ink);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto)) minmax(0, 1fr);
+  gap: 10px 34px;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 640px) { .brief { grid-template-columns: repeat(3, minmax(0, 1fr)); } .brief .advice { grid-column: 1 / -1; } }
+.tally b { display: block; font-family: "Bodoni Moda", Georgia, serif; font-size: 2.6rem; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.tally span { font-size: 0.82rem; color: var(--ink-2); }
+.tally.strong b { color: var(--accent); }
+.tally.maybe b { color: var(--ink); }
+.tally.long b { color: var(--ink-2); }
+.advice { font-size: 0.96rem; margin: 0; padding-inline-start: 24px; border-inline-start: 1px solid var(--line-strong); }
+@media (max-width: 640px) { .advice { padding-inline-start: 0; border-inline-start: 0; } }
+.advice p { margin: 0 0 6px; }
+.advice p:last-child { margin: 0; }
+.flag { display: flex; gap: 8px; align-items: flex-start; font-size: 0.92rem; color: var(--warn); background: var(--warn-soft); border-radius: var(--radius); padding: 10px 12px; }
+.flag svg { flex: none; margin-top: 4px; }
+
+.listbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 6px 2px; }
+.listbar h2 { font-size: 1.3rem; }
+.listtools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.listtools .search { width: 230px; max-width: 100%; min-height: 40px; padding: 7px 12px; border-radius: var(--radius); background: var(--surface); }
+
+/* Investor-type tabs: an index ruled across the page */
+.tabs { display: flex; gap: 0; overflow-x: auto; padding: 0; border-bottom: 1px solid var(--line-strong); scrollbar-width: thin; }
+.tab {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.94rem; font-weight: 600;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.tab:hover { color: var(--ink); }
+.tab b { font-family: "Bodoni Moda", Georgia, serif; font-weight: 600; font-size: 0.82rem; color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tab[aria-selected="true"] b { color: var(--accent); }
+
+/* Verified status on each card */
+.status { font-size: 0.76rem; font-weight: 600; border-radius: var(--radius); padding: 1px 8px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.status.active { color: var(--ok); background: var(--ok-soft); }
+.status.quiet { color: var(--accent); background: var(--accent-soft); }
+.status.unclear { color: var(--ink-2); background: var(--muted-soft); }
+.verify { margin: 6px 0 0; font-size: 0.84rem; color: var(--ink-2); font-style: italic; }
+html[lang="ar"] .verify { font-style: normal; }
+.verify b { font-weight: 600; font-style: normal; color: var(--ink); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  display: grid;
+  gap: 16px;
+  box-shadow: var(--shadow);
+}
+.card.top3 { border-top: 3px double var(--accent); }
+.card-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: start; }
+.rank {
+  font-family: "Bodoni Moda", Georgia, serif; font-style: italic; font-weight: 600;
+  font-size: 1.05rem; color: var(--ink-2);
+  padding: 0 2px; margin-top: 2px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.card.top3 .rank { color: var(--accent); }
+.name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.name h3 { font-size: 1.5rem; line-height: 1.15; font-weight: 700; }
+html[lang="ar"] .name h3 { font-size: 1.45rem; line-height: 1.5; }
+.one { margin: 8px 0 0; color: var(--ink); font-size: 1rem; max-width: 72ch; }
+.aka { margin: 2px 0 0; font-size: 0.84rem; color: var(--ink-2); font-style: italic; }
+html[lang="ar"] .aka { font-style: normal; }
+.chip { font-size: 0.76rem; font-weight: 600; border-radius: var(--radius); padding: 1px 8px; border: 1px solid var(--line-strong); color: var(--ink-2); white-space: nowrap; }
+.chip.strong { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.chip.maybe { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.chip.long { background: var(--muted-soft); border-color: transparent; color: var(--ink-2); }
+.score { text-align: end; min-width: 78px; }
+.score b { font-family: "Bodoni Moda", Georgia, serif; font-size: 2.7rem; font-weight: 700; line-height: 0.95; font-variant-numeric: lining-nums tabular-nums; }
+.card.top3 .score b { color: var(--accent); }
+.score span { display: block; font-size: 0.74rem; color: var(--ink-2); margin-top: 4px; font-style: italic; }
+html[lang="ar"] .score span { font-style: normal; }
+.meter { height: 2px; background: var(--line); overflow: hidden; margin-top: 8px; }
+.meter i { display: block; height: 100%; background: var(--accent); }
+.meter.maybe i { background: var(--ink); }
+.meter.long i { background: var(--ink-2); }
+
+.reasons { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 24px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 640px) { .reasons { grid-template-columns: minmax(0, 1fr); } }
+.reasons li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; font-size: 0.95rem; }
+.reasons svg { width: 14px; height: 14px; margin-top: 4px; }
+html[lang="ar"] .reasons svg { margin-top: 8px; }
+.reasons .yes svg { color: var(--ok); }
+.reasons .no { color: var(--ink-2); }
+.reasons .no svg { color: var(--warn); }
+
+/* Check-size ruler: where this investor's usual first check sits against your round, on a log scale read left to right */
+.ruler { display: grid; gap: 4px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
+.ruler-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 0.82rem; color: var(--ink-2); }
+.ruler-label b { font-weight: 700; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.track, .ticks { direction: ltr; }
+.track { position: relative; height: 22px; }
+.track .rail { position: absolute; left: 0; right: 0; top: 10px; height: 1px; background: var(--line-strong); }
+.track .range { position: absolute; top: 6px; height: 10px; border-radius: 1px; background: var(--accent-soft); border: 1px solid var(--accent); }
+.track .range.unknown { background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px); border-color: var(--line-strong); }
+.track .ask { position: absolute; top: 0; width: 2px; height: 22px; background: var(--warn); }
+.ticks { position: relative; height: 16px; font-size: 0.7rem; color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
+.ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ticks span:first-child { transform: none; }
+.ticks span:last-child { transform: translateX(-100%); }
+
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; font-size: 0.92rem; }
+@media (max-width: 640px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+.facts dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 2px; }
+html[lang="ar"] .facts dt { font-size: 0.84rem; letter-spacing: 0; text-transform: none; }
+.facts dd { margin: 0; }
+.card-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 14px; }
+.apply { font-weight: 600; }
+a.apply { background: var(--ink); color: var(--surface); text-decoration: none; border-radius: var(--radius); padding: 7px 16px; letter-spacing: 0.02em; }
+a.apply:hover { background: var(--accent); color: var(--surface); }
+.apply.quiet { font-weight: 500; color: var(--ink-2); font-style: italic; }
+html[lang="ar"] .apply.quiet { font-style: normal; }
+.mail { font-family: var(--f-mono); font-weight: 400; user-select: all; }
+a.ext { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+a.ext:hover { border-bottom-color: var(--accent); }
+a.ext svg { width: 11px; height: 11px; flex: none; }
+html[dir="rtl"] a.ext svg { transform: scaleX(-1); }
+.name h3 a { color: inherit; text-decoration: none; }
+.name h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.disclaimer { margin-top: 44px; border-top: 3px double var(--line-strong); padding-top: 22px; font-size: 0.86rem; line-height: 1.75; color: var(--ink-2); }
+.disclaimer h2 { font-size: 1.05rem; color: var(--ink); margin: 0 0 6px; }
+.disclaimer p { margin: 0; max-width: 92ch; }
+.disclaimer:focus { outline: none; }
+.srcs { color: var(--ink-2); }
+.srcs a { color: var(--ink-2); }
+.conf { margin-inline-start: auto; font-size: 0.8rem; color: var(--ink-2); font-style: italic; }
+html[lang="ar"] .conf { font-style: normal; }
+
+details.more { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+details.more > summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 120px 48px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+details.more > summary:hover { background: var(--bg); }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary .rank { margin-top: 0; justify-self: start; font-size: 0.95rem; }
+details.more > summary .nm { font-family: var(--f-display); font-weight: 700; font-size: 1.08rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details.more > summary .nm small { font-family: var(--f-body); font-weight: 400; font-style: italic; font-size: 0.84rem; color: var(--ink-2); margin-inline-start: 8px; }
+html[lang="ar"] details.more > summary .nm small { font-style: normal; }
+details.more > summary .sc { font-family: "Bodoni Moda", Georgia, serif; font-weight: 700; font-size: 1.25rem; text-align: end; font-variant-numeric: lining-nums tabular-nums; }
+details.more > summary .meter { margin-top: 0; }
+details.more[open] > summary { border-bottom: 1px solid var(--line); }
+details.more .card { border: 0; border-radius: 0 0 var(--radius) var(--radius); box-shadow: none; }
+@media (max-width: 520px) { details.more > summary { grid-template-columns: 38px minmax(0, 1fr) 44px; } details.more > summary .meter { display: none; } }
+
+.method { font-size: 0.9rem; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
+.method summary { cursor: pointer; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.method ul { margin: 10px 0 0; padding-inline-start: 18px; padding-left: 0; }
+html[dir="ltr"] .method ul { padding-left: 18px; }
+.method li { margin-bottom: 4px; }
+.empty { color: var(--ink-2); font-size: 0.95rem; font-style: italic; padding: 16px; text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .meter i { transition: width 0.3s ease; }
+  .hero-art { animation: plate-in 1.2s ease-out both; }
+  @keyframes plate-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- Plates: pieces of the header engraving placed through the page ---------- */
+/* a plate is a piece of the engraving in its own double-ruled frame, like an illustration tipped into an atlas */
+.plate { background: var(--night) center / cover no-repeat; box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 4px var(--surface), 0 0 0 5px var(--line-strong); }
+.plate.round { border-radius: 50%; }
+
+/* the form carries the airship as a medallion breaking its top edge */
+.profile { overflow: visible; }
+.profile .medallion {
+  position: absolute; top: -34px; inset-inline-end: 18px;
+  width: 92px; height: 92px;
+  background-image: url("plates/airship.jpg");
+}
+.profile h2 { padding-inline-end: 96px; }
+
+/* the striped planet rises out of the top corner of the results summary */
+.brief { position: relative; overflow: hidden; padding-inline-end: 190px; }
+.brief::after {
+  content: ""; position: absolute; top: -58px; inset-inline-end: -46px;
+  width: 230px; height: 230px; border-radius: 50%;
+  background: var(--night) url("plates/striped.jpg") center / cover;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 6px var(--surface), 0 0 0 7px var(--line-strong);
+  pointer-events: none;
+}
+html[dir="ltr"] .brief::after { transform: scaleX(-1); } /* keep the planet's lit edge facing into the panel */
+@media (max-width: 640px) {
+  .brief { padding-inline-end: 24px; padding-top: 86px; }
+  .brief::after { width: 150px; height: 150px; top: -70px; inset-inline-end: -30px; }
+}
+
+/* the top three each carry a celestial seal: the first plate's moon, a pitted planet, a small ringed world */
+.rankcol { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.seal { width: 52px; height: 52px; border-radius: 50%; background: var(--night) center / cover; box-shadow: 0 0 0 1px var(--accent), 0 0 0 3px var(--surface), 0 0 0 4px color-mix(in srgb, var(--accent) 55%, transparent); }
+.seal.s1 { background-image: url("plates/seal-1.jpg"); }
+.seal.s2 { background-image: url("plates/seal-2.jpg"); }
+.seal.s3 { background-image: url("plates/seal-3.jpg"); }
+@media (max-width: 520px) { .seal { width: 40px; height: 40px; } }
+
+/* a comet divides the strong shortlist from the rest of the field */
+.divider { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; margin: 10px 0 2px; color: var(--ink-2); }
+.divider::before, .divider::after { content: ""; border-top: 3px double var(--line-strong); }
+.divider span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-style: italic; font-size: 0.88rem; }
+html[lang="ar"] .divider span { font-style: normal; }
+.divider i { display: block; width: 72px; height: 60px; border-radius: 50%; background: var(--night) url("plates/comet.jpg") center / cover; box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 4px var(--bg), 0 0 0 5px var(--line-strong); }
+html[dir="rtl"] .divider i { transform: scaleX(-1); }
+
+/* the little sailboat closes every list */
+.finis { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; margin-top: 8px; }
+.finis::before, .finis::after { content: ""; border-top: 1px solid var(--line-strong); }
+.finis i { display: block; width: 44px; height: 64px; border-radius: 22px; background: var(--night) url("plates/sail.jpg") center / cover; box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 4px var(--bg), 0 0 0 5px var(--line-strong); }
+
+/* empty results show the tall ship; loading turns a small planet */
+.empty { display: grid; justify-items: center; gap: 14px; padding: 28px 16px; }
+.empty::before {
+  content: ""; width: 200px; aspect-ratio: 324 / 294;
+  background: var(--night) url("plates/ship.jpg") center / cover;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 4px var(--bg), 0 0 0 5px var(--line-strong);
+}
+.empty.loading::before { width: 84px; aspect-ratio: 1; border-radius: 50%; background-image: url("plates/spin.jpg"); }
+@media (prefers-reduced-motion: no-preference) {
+  .empty.loading::before { animation: orbit 2.4s linear infinite; }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+}
+
+/* Saudi travellers, walking out across the dunes, stand beside the explanation of the ranking */
+.method[open] { display: flow-root; }
+.method .plate { float: inline-end; width: 200px; aspect-ratio: 490 / 270; margin: 12px 0 8px; margin-inline-start: 18px; background-image: url("plates/men.jpg"); }
+@media (max-width: 520px) { .method .plate { width: 110px; } }
+
+/* a closing plate: palms, travellers, camels and a tent on the dunes, run edge to edge before the disclaimer */
+.horizon {
+  height: clamp(180px, 26vw, 320px);
+  margin-top: 8px;
+  background: var(--night) url("plates/desert.jpg") center 64% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+}
+.wrap-foot { padding-block: 0 56px; }
+.wrap-foot .disclaimer { margin-top: 8px; }
+
+/* in the wide margins the big planet's line work drifts, printed in ink on paper or faint light on the night sky */
+.drift { display: none; }
+@media (min-width: 1440px) {
+  .drift {
+    display: block; position: fixed; z-index: 0; pointer-events: none;
+    background: var(--ink); opacity: 0.13;
+    -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
+  }
+  .drift.arc { top: 14vh; inset-inline-start: -150px; width: 400px; height: 492px; -webkit-mask-image: url("plates/drift-arc.png"); mask-image: url("plates/drift-arc.png"); }
+  .drift.saturn { bottom: 8vh; inset-inline-end: -90px; width: 330px; height: 352px; -webkit-mask-image: url("plates/drift-saturn.png"); mask-image: url("plates/drift-saturn.png"); }
+  html[dir="rtl"] .drift { transform: scaleX(-1); }
+  .wrap, .horizon { position: relative; z-index: 1; }
+}
+@media (min-width: 1440px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .drift { opacity: 0.2; } }
+:root[data-theme="dark"] .drift { opacity: 0.2; }
+
+/* an interlude plate, the ringed system in orbit, opens the "worth a conversation" group */
+.interlude {
+  position: relative; height: 92px; margin: 14px 0 4px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--night) url("plates/orbit.jpg") center 48% / cover no-repeat;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 4px var(--bg), 0 0 0 5px var(--line-strong);
+}
+.interlude span {
+  font-family: var(--f-display); font-style: italic; font-weight: 600; font-size: 1.35rem;
+  color: #f1eadb; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.8);
+  padding: 2px 16px; background: radial-gradient(closest-side, rgba(6, 8, 7, 0.7), rgba(6, 8, 7, 0));
+}
+html[lang="ar"] .interlude span { font-style: normal; font-weight: 700; }
+html[dir="rtl"] .interlude { background-position: center 48%; }
+@media (max-width: 520px) { .interlude { height: 74px; } .interlude span { font-size: 1.1rem; } }
+
+/* a camel caravan and its tent keep the disclaimer company */
+.disclaimer { display: flow-root; }
+.disclaimer .plate { float: inline-end; width: 240px; aspect-ratio: 668 / 220; margin: 4px 0 8px; margin-inline-start: 24px; background-image: url("plates/caravan.jpg"); }
+@media (max-width: 520px) { .disclaimer .plate { float: none; width: 100%; margin: 0 0 14px; } }
+.profile { top: calc(env(safe-area-inset-top, 0px) + 50px); }
+@media (max-width: 880px) { .profile { position: relative; top: auto; margin-top: 30px; } } /* keep the medallion anchored to its panel when the panel stops being sticky */
+</style>
+
+</head>
+<body>
+<div class="drift arc" aria-hidden="true"></div>
+<div class="drift saturn" aria-hidden="true"></div>
+<header class="hero">
+  <div class="hero-art" role="img" aria-label="Engraving in a mid-1800s style: planets, an airship and a tall ship over a moonlit plain" data-i18n-aria="artAlt"></div>
+  <div class="hero-in">
+    <div class="hero-top">
+      <span class="eyebrow" data-i18n="eyebrow">الاستثمار الجريء في السعودية</span>
+      <button type="button" class="lang" id="lang-toggle"></button>
+    </div>
+    <div class="hero-copy">
+      <h1 data-i18n="title">مُطابِق المستثمرين</h1>
+      <p class="lead" data-i18n="intro">صف شركتك الناشئة لتحصل على قائمة مرتّبة بالصناديق والبرامج التي تستثمر في شركات مماثلة، مع أسباب كل ترشيح.</p>
+    </div>
+    <div class="hero-foot">
+      <div class="stats" id="stats"></div>
+      <div class="stamp"><span id="stamp"></span><a href="#disclaimer" class="disc-link" data-i18n="discShort">إخلاء المسؤولية: للاطلاع فقط، وليست نصيحة استثمارية</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <form class="profile" id="profile" autocomplete="off">
+      <div class="plate round medallion" aria-hidden="true"></div>
+      <h2 data-i18n="yourStartup">شركتك الناشئة</h2>
+      <p class="sub" data-i18n="liveNote">تُحدَّث النتائج مع كل تعديل.</p>
+      <span class="example" id="example-tag" data-i18n="example">مثال: شركة ناشئة في برمجيات الأعمال بالرياض، في مرحلة البذرة</span>
+
+      <div class="field">
+        <label for="sector" data-i18n="industry">القطاع</label>
+        <select id="sector" name="sector"></select>
+      </div>
+
+      <div class="field">
+        <span class="label" id="stage-label" data-i18n="stage">المرحلة</span>
+        <div class="ladder" role="radiogroup" aria-labelledby="stage-label" id="stage"></div>
+      </div>
+
+      <div class="field">
+        <label for="raise" data-i18n="raising">حجم الجولة</label>
+        <div class="money">
+          <input type="number" id="raise" name="raise" min="0" step="50000" inputmode="numeric">
+          <select id="currency" name="currency" aria-label="Currency" data-i18n-aria="ariaCurrency">
+            <option value="SAR" data-i18n="sar">ريال</option>
+            <option value="USD" data-i18n="usd">دولار</option>
+          </select>
+        </div>
+        <span class="hint" id="raise-hint"></span>
+      </div>
+
+      <div class="field">
+        <label for="geo" data-i18n="based">مقر الشركة</label>
+        <select id="geo" name="geo">
+          <option value="saudi" data-i18n="geo_saudi">السعودية</option>
+          <option value="gcc" data-i18n="geo_gcc">دولة خليجية أخرى</option>
+          <option value="egypt" data-i18n="geo_egypt">مصر</option>
+          <option value="mena" data-i18n="geo_mena">دولة أخرى في الشرق الأوسط وشمال أفريقيا</option>
+          <option value="global" data-i18n="geo_global">خارج المنطقة</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="model" data-i18n="model">نموذج العمل</label>
+        <select id="model" name="model">
+          <option value="software" data-i18n="m_software">برمجيات لا تحتاج رأس مال كبيرًا</option>
+          <option value="marketplace" data-i18n="m_marketplace">سوق إلكتروني أو نموذج كثيف العمليات</option>
+          <option value="hardware" data-i18n="m_hardware">أجهزة أو تقنية عميقة أو بحث وتطوير مكثّف</option>
+          <option value="lending" data-i18n="m_lending">إقراض أو نموذج يعتمد على الميزانية العمومية</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="traction" data-i18n="traction">الإيرادات</label>
+        <select id="traction" name="traction">
+          <option value="none" data-i18n="t_none">لا إيرادات بعد</option>
+          <option value="early" data-i18n="t_early">أول عملاء يدفعون</option>
+          <option value="revenue" data-i18n="t_revenue">إيرادات منتظمة ومتنامية</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="label" data-i18n="needs">ما تحتاجه</span>
+        <div class="toggles">
+          <label class="check"><input type="checkbox" id="handson" name="handson"> <span data-i18n="n_handson">دعم عملي (برنامج، خبراء تشغيل، توظيف) وليس التمويل فقط</span></label>
+          <label class="check"><input type="checkbox" id="solo" name="solo"> <span data-i18n="n_solo">ليس لدي شريك مؤسس بعد</span></label>
+          <label class="check"><input type="checkbox" id="sharia" name="sharia"> <span data-i18n="n_sharia">يجب أن يكون الاستثمار متوافقًا مع الشريعة</span></label>
+        </div>
+      </div>
+
+      <button type="button" class="reset" id="reset" data-i18n="reset">العودة إلى المثال</button>
+    </form>
+
+    <section class="results" aria-live="polite">
+      <div class="brief" id="brief"></div>
+      <div id="flags"></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Investor type" data-i18n-aria="ariaTabs"></div>
+      <div class="listbar">
+        <h2 id="list-title"></h2>
+        <div class="listtools">
+          <input type="search" class="search" id="find" name="find" data-i18n-ph="find" aria-label="Find an investor" data-i18n-aria="ariaFind">
+          <label class="check"><input type="checkbox" id="showall" name="showall"> <span data-i18n="showall">إظهار الاحتمالات الضعيفة</span></label>
+        </div>
+      </div>
+      <div id="list" class="results"></div>
+      <details class="method">
+        <summary data-i18n="howTitle">كيف يُحسب الترتيب</summary>
+        <div class="plate" aria-hidden="true"></div>
+        <ul id="method"></ul>
+      </details>
+    </section>
+  </div>
+</div>
+<div class="horizon" aria-hidden="true"></div>
+<div class="wrap wrap-foot">
+  <footer class="disclaimer" id="disclaimer" tabindex="-1">
+    <div class="plate" aria-hidden="true"></div>
+    <h2 data-i18n="discTitle">إخلاء المسؤولية</h2>
+    <p data-i18n="discBody"></p>
+  </footer>
+</div>
+
+<script>
+(() => {
+  let FUNDS = [];
+  let ready = false;
+  const SAR_PER_USD = 3.75;
+  const iso = (s) => "⁨" + s + "⁩";
+
+  const STAGES = ["pre_idea", "pre_seed", "seed", "series_a", "series_b", "growth"];
+  const FOUNDER_STAGES = ["pre_idea", "pre_seed", "seed", "series_a", "series_b"];
+  const SECTOR_KEYS = ["saas", "fintech", "lending", "insurtech", "proptech", "ecommerce", "marketplaces", "logistics", "ai_deeptech", "healthtech", "edtech", "foodtech", "mobility", "climate_energy", "industrial", "agritech", "gaming_media", "consumer", "hrtech", "travel", "cybersecurity", "govtech", "web3"];
+  const GEO_PTS = {
+    saudi: { saudi: 15, gcc: 13, mena: 11, global: 6, egypt: 0 },
+    gcc: { gcc: 15, mena: 13, saudi: 5, global: 6, egypt: 0 },
+    egypt: { egypt: 15, mena: 13, gcc: 3, saudi: 2, global: 6 },
+    mena: { mena: 15, gcc: 6, egypt: 6, saudi: 4, global: 6 },
+    global: { global: 13, mena: 3, gcc: 2, saudi: 1, egypt: 1 },
+  };
+  const EXAMPLE = { sector: "saas", stage: "seed", raise: 6000000, currency: "SAR", geo: "saudi", model: "software", traction: "early", handson: false, solo: false, sharia: false, showall: false };
+
+  /* ---------- Words ---------- */
+  const listAr = (a) => (a.length <= 1 ? a.join("") : a.slice(0, -1).join("، ") + " و" + a[a.length - 1]);
+  const listEn = (a) => (a.length <= 1 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+  const L = {
+    ar: {
+      title: "مُطابِق المستثمرين",
+      eyebrow: "الاستثمار الجريء في السعودية",
+      ariaCurrency: "العملة", ariaTabs: "نوع المستثمر", ariaFind: "ابحث عن مستثمر",
+      tabs: { all: "الكل", vc: "صناديق جريئة", family_office: "مكاتب عائلية", cvc: "أذرع استثمارية مؤسسية", programs: "مسرّعات وبرامج", angels: "شبكات المستثمرين الملائكيين", gov: "جهات حكومية" },
+      tabTitle: (label, n) => label + " (" + n + ")، مرتّبة حسب ملاءمتها لشركتك",
+      statusName: { active: "نشط", quiet: "هادئ", unclear: "غير مؤكد" },
+      checked: "التحقق في نوفمبر وديسمبر 2026: ",
+      artAlt: "نقش بأسلوب منتصف القرن التاسع عشر: كواكب ومنطاد وسفينة شراعية فوق سهل مضاء بالقمر",
+      statLabels: { all: "مستثمرًا نشطًا في السعودية", family_office: "مكتبًا عائليًا", vc: "صندوق استثمار جريء", cvc: "ذراعًا استثماريًا مؤسسيًا" },
+      gathered: "جُمعت البيانات من مواقع المستثمرين والتغطيات الإعلامية الحديثة في نوفمبر وديسمبر 2026",
+      intro: "صف شركتك الناشئة لتحصل على قائمة مرتّبة بالصناديق والبرامج التي تستثمر في شركات مماثلة، مع أسباب كل ترشيح.",
+      langBtn: "English", langBtnLang: "en",
+      stamp: (n) => "بيانات " + n + " مستثمرًا · جُمعت في نوفمبر وديسمبر 2026",
+      yourStartup: "شركتك الناشئة", liveNote: "تُحدَّث النتائج مع كل تعديل.",
+      example: "مثال: شركة ناشئة في برمجيات الأعمال بالرياض، في مرحلة البذرة",
+      industry: "القطاع", stage: "المرحلة", raising: "حجم الجولة", sar: "ريال", usd: "دولار",
+      based: "مقر الشركة", geo_saudi: "السعودية", geo_gcc: "دولة خليجية أخرى", geo_egypt: "مصر", geo_mena: "دولة أخرى في الشرق الأوسط وشمال أفريقيا", geo_global: "خارج المنطقة",
+      model: "نموذج العمل", m_software: "برمجيات لا تحتاج رأس مال كبيرًا", m_marketplace: "سوق إلكتروني أو نموذج كثيف العمليات", m_hardware: "أجهزة أو تقنية عميقة أو بحث وتطوير مكثّف", m_lending: "إقراض أو نموذج يعتمد على الميزانية العمومية",
+      traction: "الإيرادات", t_none: "لا إيرادات بعد", t_early: "أول عملاء يدفعون", t_revenue: "إيرادات منتظمة ومتنامية",
+      needs: "ما تحتاجه", n_handson: "دعم عملي (برنامج، خبراء تشغيل، توظيف) وليس التمويل فقط", n_solo: "ليس لدي شريك مؤسس بعد", n_sharia: "يجب أن يكون الاستثمار متوافقًا مع الشريعة",
+      reset: "العودة إلى المثال", showall: "إظهار الاحتمالات الضعيفة", find: "ابحث باسم المستثمر", howTitle: "كيف يُحسب الترتيب",
+      allKinds: "كل أنواع المستثمرين",
+      loading: "جارٍ تحميل بيانات المستثمرين…", loadFail: "تعذّر تحميل بيانات المستثمرين. أعد تحميل الصفحة.",
+      about: (x) => "حوالي " + x, zeroHint: "اتركه صفرًا إن لم تحدده بعد",
+      ladder: { pre_idea: ["فكرة", "بلا شركة"], pre_seed: ["ما قبل البذرة", "نموذج أولي"], seed: ["البذرة", "ملاءمة أولية للسوق"], series_a: ["الجولة A", "توسّع"], series_b: ["الجولة ⁦B+⁩", "نمو"] },
+      stageName: { pre_idea: "ما قبل تأسيس الشركة", pre_seed: "ما قبل البذرة", seed: "البذرة", series_a: "الجولة A", series_b: "الجولة B", growth: "النمو" },
+      founderStage: { pre_idea: "الفكرة", pre_seed: "ما قبل البذرة", seed: "البذرة", series_a: "الجولة A", series_b: "الجولة B وما بعدها" },
+      sector: { saas: "برمجيات الأعمال (SaaS)", fintech: "التقنية المالية (المدفوعات، إدارة الثروات، البنية التحتية)", lending: "الإقراض والدفع الآجل", insurtech: "تقنية التأمين", proptech: "التقنية العقارية", ecommerce: "التجارة الإلكترونية والتجزئة", marketplaces: "الأسواق الإلكترونية", logistics: "اللوجستيات وسلاسل الإمداد", ai_deeptech: "الذكاء الاصطناعي والتقنية العميقة", healthtech: "التقنية الصحية", edtech: "تقنية التعليم", foodtech: "الأغذية والمطاعم", mobility: "التنقل", climate_energy: "المناخ والطاقة", industrial: "الصناعة والتصنيع", agritech: "التقنية الزراعية", gaming_media: "الألعاب والإعلام", consumer: "تطبيقات المستهلكين", hrtech: "الموارد البشرية ومستقبل العمل", travel: "السفر والضيافة", cybersecurity: "الأمن السيبراني", govtech: "التقنية الحكومية", web3: "الويب 3", generalist: "جميع القطاعات" },
+      geoName: { saudi: "السعودية", gcc: "دول الخليج", egypt: "مصر", mena: "الشرق الأوسط وشمال أفريقيا", global: "الأسواق خارج المنطقة" },
+      kind: { vc: "صندوق استثمار جريء", accelerator: "مسرّعة أعمال", fund_of_funds: "صندوق صناديق", cvc: "ذراع استثماري مؤسسي", studio_eir: "برنامج مواهب", angel_network: "شبكة مستثمرين ملائكيين", family_office: "مكتب عائلي", gov_direct: "مستثمر حكومي" },
+      level: { strong: "ملاءمة قوية", maybe: "تستحق محادثة", long: "احتمال ضعيف", paused: "متوقف" },
+      tallies: ["ملاءمة قوية", "تستحق محادثة", "احتمال ضعيف"],
+      scoreOf: "ملاءمة من 100",
+      usualCheck: "الشيك الأول المعتاد", yourRound: "جولتك", notPublished: "غير معلن", to: " إلى ",
+      facts: { stages: "المراحل", focus: "القطاعات", backed: "من استثماراته", hq: "المقر", fund: "الصندوق", terms: "شروط الاستثمار" },
+      applyLink: "قدّم أو أرسل عرضك", website: "الموقع الإلكتروني", groupSite: "موقع المجموعة الأم", linkedin: "لينكدإن", findLi: "ابحث عنه في لينكدإن", sources: "المصادر: ",
+      discShort: "إخلاء المسؤولية: للاطلاع فقط، وليست نصيحة استثمارية",
+      discTitle: "إخلاء المسؤولية",
+      discBody: "هذه الأداة للاطلاع فقط، ولا تُعد نصيحة استثمارية أو قانونية أو مالية، ولا عرضًا أو دعوة لشراء أوراق مالية أو بيعها. جُمعت بيانات المستثمرين من مصادر عامة، هي مواقع المستثمرين والتغطيات الإعلامية، في نوفمبر وديسمبر 2026، وقد تكون ناقصة أو غير محدَّثة، وأحجام الشيكات تقديرية. درجة الملاءمة مؤشر تقريبي مبني على هذه البيانات، وليست توقعًا بأن أي مستثمر سيستثمر في شركتك. لم يراجع المستثمرون المذكورون هذه الأداة ولم يعتمدوها، ولا تربطهم بها أي صلة، والأسماء والعلامات التجارية مملوكة لأصحابها. تنقلك الروابط إلى مواقع خارجية لا تتحكم فيها هذه الأداة. تحقّق من التفاصيل مع المستثمر مباشرة قبل أن تعرض عليه شركتك، واستشر مختصًا قبل أي قرار.", emailPitch: "أرسل عرضك بالبريد الإلكتروني: ",
+      warmIntro: "يُفضَّل الوصول عبر تعريف من معارف مشتركين", noForm: "لا يوجد نموذج تقديم عام؛ اطلب تعريفًا من معارفك",
+      confLow: "بيانات عامة محدودة", confMed: "بعض التفاصيل غير مؤكدة",
+      best: "الأنسب لك", all: (n) => "كل المستثمرين (" + n + ") مرتّبين", none: "لا يوجد مستثمرون مناسبون", found: (n) => "نتائج البحث (" + n + ")",
+      empty: "لم يحصل أي مستثمر على 65 نقطة أو أكثر بهذه المعطيات. فعّل «إظهار الاحتمالات الضعيفة» لرؤية الأقرب، أو جرّب مرحلة مجاورة.",
+      noFind: "لا يوجد مستثمر بهذا الاسم في القائمة.",
+      r: {
+        leadsPreIdea: "يستثمر في المؤسسين قبل تأسيس الشركة",
+        leads: (s) => "يقود عادةً الجولات في مرحلة " + s,
+        investsAt: (s) => "يستثمر في مرحلة " + s,
+        investsAtLead: (s, l) => "يستثمر في مرحلة " + s + "، ويقود غالبًا الجولات في مرحلة " + l,
+        mostlyAt: (l, s) => "معظم صفقاته في مرحلة " + l + "، وصفقاته في مرحلة " + s + " أقل",
+        oneAway: (list) => "يستثمر في مرحلة مجاورة لمرحلتك: " + list,
+        wrongStage: (list, s) => "يستثمر في: " + list + "، وليس في مرحلة " + s,
+        stageUnknown: "مراحل الاستثمار غير معلنة",
+        backs: (s) => "يستثمر في " + s,
+        backsFintech: "يستثمر في التقنية المالية",
+        noLendingRecord: "لا سجل واضح له في دعم شركات الإقراض",
+        agnostic: "يستثمر في جميع القطاعات",
+        noFocus: (s) => "لا تركيز معلن على " + s,
+        lendingDebt: "تحتاج نماذج الإقراض إلى تمويل بالدين إلى جانب تمويل الملكية، ولا يظهر أن هذا المستثمر يوفّره",
+        deepFocus: "يركّز على التقنية العميقة أو الصناعة",
+        checkUnknown: "حجم الشيك غير معلن",
+        checkFits: (r, x) => "شيكه المعتاد (" + r + ") يناسب جولة بحجم " + x,
+        checkAbove: (m) => "تبدأ شيكاته من " + m + "، أي أكثر من حجم جولتك كلها",
+        checkFarAbove: (m, x) => "تبدأ شيكاته من " + m + "، أعلى بكثير من جولة بحجم " + x,
+        checkSmall: (m) => "أقصى شيك له " + m + "، أي جزء صغير من جولتك",
+        geoIn: (g) => "يستثمر في " + g,
+        geoGlobal: (g) => "يستثمر عالميًا وصفقاته في " + g + " قليلة",
+        geoOutside: (g) => "يستثمر غالبًا خارج " + g,
+        geoRare: (g) => "نادرًا ما يستثمر في " + g,
+        handsHigh: "يقدّم دعمًا عمليًا كبيرًا: برامج أو مساندة تشغيلية",
+        handsLow: "تمويل في الغالب ودعم عملي محدود",
+        soloYes: "يقبل المؤسس المنفرد ويساعده في إيجاد شريك مؤسس",
+        soloNo: "لا يستثمر عادةً في المؤسس المنفرد",
+        soloVc: "معظم صناديق الاستثمار الجريء تفضّل فريقًا مؤسسًا مكتملًا",
+        shariaYes: "متوافق مع الشريعة",
+        shariaNo: "غير متوافق مع الشريعة",
+        shariaNote: (n) => "التوافق مع الشريعة غير معلن لاستثماراته في حصص الملكية. " + n,
+        shariaUnknown: "التوافق مع الشريعة غير معلن؛ اسأل عنه قبل تقديم عرضك",
+        wantsRevenue: "يقود جولات المراحل المتقدمة ويتوقع وجود إيرادات",
+        fof: "يستثمر أساسًا في صناديق أخرى؛ قدّم عرضك للصناديق التي يستثمر فيها",
+      },
+      startWith: (a) => "ابدأ بـ" + listAr(a) + ".",
+      noneAtStage: "لا يوجد في القائمة مستثمر يُعلن بوضوح الاستثمار في مرحلتك. جرّب مرحلة مجاورة لترى الأقرب إليك.",
+      leadFirst: (a) => "احصل على مستثمر قائد أولًا. " + listAr(a) + (a.length === 1 ? " يقود" : " ممن يقودون") + " عادةً الجولات في مرحلتك، أما البقية فيدخلون غالبًا بعد أن يحدد المستثمر القائد شروط الجولة.",
+      noLeaders: "لا يقود أيٌّ من الأنسب لك الجولات عادةً في مرحلتك، لذا أمّن مستثمرًا قائدًا أو مستثمرًا ملائكيًا قبل التواصل معهم.",
+      preIdeaAdvice: "تستثمر هذه البرامج في الأشخاص قبل تأسيس الشركة، وتقبل المتقدمين في دفعات بمواعيد محددة، فتحقق من موعد الدفعة القادمة وقدّم مبكرًا.",
+      flagSeriesA: "مستثمرو الجولة A وما بعدها يتوقعون إيرادات فعلية. بدونها ستكون جولتك على الأرجح جولة بذرة مهما كان اسمها.",
+      flagIdeaBig: (x) => "برامج المواهب والمستثمرون الذين يدخلون قبل تكوين الفريق يضخّون عادةً أقل من " + x + " في هذه المرحلة، وطلب مبلغ أكبر يحتاج غالبًا إلى فكرة محددة.",
+      flagLending: "تحتاج شركات الإقراض إلى تسهيلات ائتمانية إلى جانب تمويل الملكية، وسيسألك مستثمرو الملكية كيف ستموّل محفظة القروض.",
+      method: [
+        "<b>المرحلة، 35 نقطة.</b> تُمنح كاملة إذا كان المستثمر يقود عادةً جولات مرحلتك، وأقل إذا كان يشارك فيها دون أن يقودها، وأقل من ذلك إذا كانت معظم صفقاته في مرحلة بعيدة عن مرحلتك، ونقاط قليلة إذا كانت مرحلتك مجاورة لمراحله.",
+        "<b>القطاع، 25 نقطة.</b> تُمنح كاملة إذا أعلن المستثمر تركيزه على قطاعك، و18 نقطة لمن يستثمر في جميع القطاعات.",
+        "<b>حجم الشيك، 20 نقطة.</b> تُمنح كاملة إذا كان الشيك الأول المعتاد للمستثمر بين 10% و100% من حجم جولتك.",
+        "<b>النطاق الجغرافي، 15 نقطة.</b> أعلى النقاط للمستثمرين النشطين حيث مقر شركتك.",
+        "<b>تعديلات إضافية.</b> تُضاف حتى 5 نقاط لكل من: الدعم العملي عند طلبه، والبرامج التي تقبل المؤسس المنفرد، والتوافق مع الشريعة عند الحاجة إليه، و3 نقاط للتركيز على التقنية العميقة لشركات الأجهزة. وتُخصم 10 نقاط إذا كان المستثمر غير متوافق مع الشريعة وأنت تحتاج التوافق، و6 نقاط عند عدم الملاءمة لنماذج الإقراض، و5 نقاط للمستثمر الذي لا يستثمر عادةً في المؤسس المنفرد، و5 نقاط للمستثمر الذي يقود جولات متقدمة إذا لم تكن لديك إيرادات.",
+        "لا تتجاوز درجة صناديق الصناديق 30، ولا البرامج المتوقفة 25، ولا المستثمرين الذين نادرًا ما يستثمرون حيث مقر شركتك 55، ولا المستثمرين الذين لا يستثمرون في مرحلتك 54. وتُخصم 12 نقطة من المستثمر الذي قد لا يكتب شيكات جديدة، أو الذي صُنّف «هادئ» أو «غير مؤكد» في آخر تحقق.",
+        "85 فأكثر ملاءمة قوية، ومن 65 إلى 84 تستحق محادثة، وما دون ذلك احتمال ضعيف.",
+        "جُمعت بيانات المستثمرين من مواقعهم والتغطيات الإعلامية الحديثة في نوفمبر وديسمبر 2026. تحقق من موقع المستثمر قبل تقديم عرضك، فالتركيز وأحجام الشيكات قد تتغير من صندوق إلى الذي يليه.",
+      ],
+      money: { K: "ألف", M: "مليون", B: "مليار" },
+    },
+    en: {
+      title: "Saudi Fund Matcher",
+      eyebrow: "Venture capital in Saudi Arabia",
+      ariaCurrency: "Currency", ariaTabs: "Investor type", ariaFind: "Find an investor",
+      tabs: { all: "All", vc: "VC funds", family_office: "Family offices", cvc: "Corporate VCs", programs: "Accelerators & programs", angels: "Angel networks", gov: "Government" },
+      tabTitle: (label, n) => label + " (" + n + "), ranked for your startup",
+      statusName: { active: "Active", quiet: "Quiet", unclear: "Unconfirmed" },
+      checked: "Checked Nov–Dec 2026: ",
+      artAlt: "Engraving in a mid-1800s style: planets, an airship and a tall ship over a moonlit plain",
+      statLabels: { all: "investors active in Saudi Arabia", family_office: "family offices", vc: "VC funds", cvc: "corporate VCs" },
+      gathered: "Data from investors' own sites and recent press coverage, gathered in November and December 2026",
+      intro: "Describe your startup and get a ranked shortlist of funds and programs that back companies like yours, with the reasons behind each match.",
+      langBtn: "العربية", langBtnLang: "ar",
+      stamp: (n) => "Data on " + n + " investors · gathered November–December 2026",
+      yourStartup: "Your startup", liveNote: "Results update with every change.",
+      example: "Example: a seed-stage Riyadh SaaS startup",
+      industry: "Industry", stage: "Stage", raising: "Round size", sar: "SAR", usd: "USD",
+      based: "Where you're based", geo_saudi: "Saudi Arabia", geo_gcc: "Elsewhere in the GCC", geo_egypt: "Egypt", geo_mena: "Elsewhere in MENA", geo_global: "Outside MENA",
+      model: "Business model", m_software: "Software, capital-light", m_marketplace: "Marketplace or operations-heavy", m_hardware: "Hardware, deep tech or R&D-heavy", m_lending: "Lending or balance-sheet heavy",
+      traction: "Revenue", t_none: "No revenue yet", t_early: "First paying customers", t_revenue: "Steady, growing revenue",
+      needs: "What you need", n_handson: "Hands-on help (program, operators, hiring), not only capital", n_solo: "I don't have a co-founder yet", n_sharia: "The investment must be Sharia-compliant",
+      reset: "Reset to the example", showall: "Show long shots", find: "Search by investor name", howTitle: "How the ranking works",
+      allKinds: "All investor types",
+      loading: "Loading investor data…", loadFail: "Couldn't load the investor data. Reload the page.",
+      about: (x) => "About " + x, zeroHint: "Leave at 0 if you're not sure yet",
+      ladder: { pre_idea: ["Idea", "no company"], pre_seed: ["Pre-seed", "MVP"], seed: ["Seed", "early PMF"], series_a: ["Series A", "scaling"], series_b: ["Series B+", "growth"] },
+      stageName: { pre_idea: "pre-company", pre_seed: "pre-seed", seed: "seed", series_a: "Series A", series_b: "Series B", growth: "growth" },
+      founderStage: { pre_idea: "idea", pre_seed: "pre-seed", seed: "seed", series_a: "Series A", series_b: "Series B+" },
+      sector: { saas: "B2B SaaS", fintech: "Fintech (payments, wealth, infra)", lending: "Lending / BNPL", insurtech: "Insurtech", proptech: "Proptech / real estate", ecommerce: "E-commerce / retail", marketplaces: "Marketplaces", logistics: "Logistics / supply chain", ai_deeptech: "AI / deep tech", healthtech: "Healthtech", edtech: "Edtech", foodtech: "Food / F&B", mobility: "Mobility", climate_energy: "Climate / energy", industrial: "Industrial / manufacturing", agritech: "Agritech", gaming_media: "Gaming / media", consumer: "Consumer apps", hrtech: "HR / future of work", travel: "Travel / hospitality", cybersecurity: "Cybersecurity", govtech: "Govtech", web3: "Web3", generalist: "Sector-agnostic" },
+      geoName: { saudi: "Saudi Arabia", gcc: "the GCC", egypt: "Egypt", mena: "MENA", global: "markets outside MENA" },
+      kind: { vc: "VC fund", accelerator: "Accelerator", fund_of_funds: "Fund of funds", cvc: "Corporate VC", studio_eir: "Talent program", angel_network: "Angel network", family_office: "Family office", gov_direct: "Government investor" },
+      level: { strong: "Strong fit", maybe: "Worth a conversation", long: "Long shot", paused: "Paused" },
+      tallies: ["strong fits", "worth a conversation", "long shots"],
+      scoreOf: "fit / 100",
+      usualCheck: "Usual first check", yourRound: "Your round", notPublished: "Not published", to: " to ",
+      facts: { stages: "Stages", focus: "Sectors", backed: "Portfolio", hq: "Based in", fund: "Fund", terms: "Deal terms" },
+      applyLink: "Apply or pitch", website: "Website", groupSite: "Parent group's site", linkedin: "LinkedIn", findLi: "Search on LinkedIn", sources: "Sources: ",
+      discShort: "Disclaimer: for information only, not investment advice",
+      discTitle: "Disclaimer",
+      discBody: "This tool is for information only. It is not investment, legal or financial advice, and it is not an offer or solicitation to buy or sell securities. Investor details come from public sources, the investors' own websites and press coverage, gathered in November and December 2026. They may be incomplete or out of date, and check sizes are estimates. The match score is a rough guide built from that public data, not a prediction that any investor will back your company. The investors listed have not reviewed or endorsed this tool and are not affiliated with it; names and trademarks belong to their owners. Links lead to outside sites this tool does not control. Confirm details with the investor directly before you pitch, and get professional advice before you make any decision.", emailPitch: "Pitch by email: ",
+      warmIntro: "Best reached through a warm intro", noForm: "No public pitch form; get a warm intro",
+      confLow: "Limited public data", confMed: "Some details unconfirmed",
+      best: "Best fits", all: (n) => "All " + n + " investors, ranked", none: "No good fits", found: (n) => "Search results (" + n + ")",
+      empty: "No investor scores 65 or more for this profile. Turn on \"Show long shots\" to see the closest, or try an adjacent stage.",
+      noFind: "No investor by that name in the list.",
+      r: {
+        leadsPreIdea: "Backs founders before they have a company",
+        leads: (s) => "Usually leads " + s + " rounds",
+        investsAt: (s) => "Invests at the " + s + " stage",
+        investsAtLead: (s, l) => "Invests at the " + s + " stage; most often leads " + l + " rounds",
+        mostlyAt: (l, s) => "Most of its deals are at the " + l + " stage, fewer at the " + s + " stage",
+        oneAway: (list) => "Invests one stage away from yours: " + list,
+        wrongStage: (list, s) => "Invests at " + list + "; not at the " + s + " stage",
+        stageUnknown: "Stage focus isn't published",
+        backs: (s) => "Invests in " + s,
+        backsFintech: "Invests in fintech",
+        noLendingRecord: "No clear record of backing lending companies",
+        agnostic: "Invests across all sectors",
+        noFocus: (s) => "No stated focus on " + s,
+        lendingDebt: "Lending models need debt capital on top of equity; no sign this investor provides it",
+        deepFocus: "Has a deep tech or industrial focus",
+        checkUnknown: "Check size isn't published",
+        checkFits: (r, x) => "Usual check (" + r + ") fits a " + x + " round",
+        checkAbove: (m) => "Checks start at " + m + ", more than your whole round",
+        checkFarAbove: (m, x) => "Checks start at " + m + ", far above a " + x + " round",
+        checkSmall: (m) => "Checks top out at " + m + ", a small part of your round",
+        geoIn: (g) => "Invests in " + g,
+        geoGlobal: (g) => "Invests globally, with few deals in " + g,
+        geoOutside: (g) => "Invests mainly outside " + g,
+        geoRare: (g) => "Rarely invests in " + g,
+        handsHigh: "Very hands-on: programs or operating support",
+        handsLow: "Mostly capital, little hands-on support",
+        soloYes: "Takes solo founders and helps them find co-founders",
+        soloNo: "Doesn't usually back solo founders",
+        soloVc: "Most VCs want a founding team in place",
+        shariaYes: "Sharia-compliant",
+        shariaNo: "Not Sharia-compliant",
+        shariaNote: (n) => "Sharia compliance isn't stated for its equity investments. " + n,
+        shariaUnknown: "Sharia compliance isn't stated; ask before pitching",
+        wantsRevenue: "Leads later rounds and will expect revenue",
+        fof: "Invests mainly in other funds; pitch the funds it backs instead",
+      },
+      startWith: (a) => "Start with " + listEn(a) + ".",
+      noneAtStage: "No investor in this list clearly invests at your stage. Try the stage next to yours to see who's close.",
+      leadFirst: (a) => "Close a lead first. " + listEn(a) + (a.length === 1 ? " usually leads" : " usually lead") + " rounds at your stage; the others tend to join once a lead sets terms.",
+      noLeaders: "None of your matches usually lead at your stage, so line up a lead investor or angel before you approach them.",
+      preIdeaAdvice: "These programs invest in people before there's a company. Intakes run on a fixed calendar, so check the next start date and apply early.",
+      flagSeriesA: "Series A and later investors expect real revenue. Without it, you'll likely be raising a seed round, whatever it's called.",
+      flagIdeaBig: (x) => "Talent programs and pre-team investors usually put in under " + x + " at this point. A larger ask often needs a defined idea.",
+      flagLending: "Lending businesses need debt facilities as well as equity. Equity investors will ask how you'll fund the loan book.",
+      method: [
+        "<b>Stage, 35 points.</b> Full points when the investor usually leads rounds at your stage, fewer when it only joins, fewer still when most of its deals are at a distant stage, and a few when your stage is one step away.",
+        "<b>Industry, 25 points.</b> Full points for a stated focus on your industry, 18 for sector-agnostic investors.",
+        "<b>Check size, 20 points.</b> Full points when the usual first check fits between 10% and 100% of your round.",
+        "<b>Location, 15 points.</b> Investors active where you're based score highest.",
+        "<b>Adjustments.</b> Up to 5 points each for hands-on support when you ask for it, programs that take solo founders, and Sharia compliance when you need it, plus 3 for a deep tech focus if you build hardware. Minus 10 if you need Sharia compliance and the investor isn't compliant, 6 for a lending mismatch, 5 for investors that don't usually back solo founders, and 5 for investors that lead later rounds when you have no revenue yet.",
+        "Funds of funds are capped at 30, paused programs at 25, investors that rarely invest where you're based at 55, and investors that don't invest at your stage at 54. An investor that may not be writing new checks, or that the latest check rated quiet or unconfirmed, loses 12.",
+        "85 and up is a strong fit, 65 to 84 is worth a conversation, and anything lower is a long shot.",
+        "Investor details come from their own sites and recent coverage, gathered in November and December 2026. Check the investor's site before you pitch: focus and check sizes can change from one fund to the next.",
+      ],
+      money: { K: "K", M: "M", B: "B" },
+    },
+  };
+
+  let lang = document.documentElement.lang === "en" ? "en" : "ar";
+  const W = () => L[lang];
+  const tx = (f, field) => (lang === "ar" && f[field + "_ar"] != null ? f[field + "_ar"] : f[field]);
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const ICON_EXT = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // Every investor gets a page: its own site, else its parent group's site, plus LinkedIn; failing all of those, a LinkedIn search
+  function pageLinks(f, w) {
+    const out = [];
+    if (f.website) out.push({ href: f.website, label: w.website });
+    else if (f.group_site) out.push({ href: f.group_site, label: w.groupSite });
+    if (f.linkedin) out.push({ href: f.linkedin, label: w.linkedin });
+    if (!out.length) out.push({ href: "https://www.linkedin.com/search/results/companies/?keywords=" + encodeURIComponent(f.name), label: w.findLi });
+    return out;
+  }
+  const ICON_YES = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_NO = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true" width="16" height="16"><path d="M8 3.5v5.5M8 12v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  /* ---------- Money ---------- */
+  const trim = (n) => (n >= 100 ? Math.round(n).toString() : n >= 10 ? (Math.round(n * 10) / 10).toString() : (Math.round(n * 100) / 100).toString());
+  function money(usd, cur, bare) {
+    if (usd == null) return W().notPublished;
+    const v = cur === "SAR" ? usd * SAR_PER_USD : usd;
+    const u = W().money;
+    let n = v, unit = "";
+    if (v >= 1e9) { n = v / 1e9; unit = u.B; } else if (v >= 1e6) { n = v / 1e6; unit = u.M; } else if (v >= 1e3) { n = v / 1e3; unit = u.K; }
+    if (lang === "ar") {
+      const t = trim(n);
+      // Arabic counts 3 to 10 take the plural: 6 ملايين, 5 آلاف, 3 مليارات
+      if (/^(?:[3-9]|10)$/.test(t)) unit = { [u.K]: "آلاف", [u.M]: "ملايين", [u.B]: "مليارات" }[unit] || unit;
+      return iso(t + (unit ? " " + unit : "") + (bare ? "" : " " + (cur === "SAR" ? "ريال" : "دولار")));
+    }
+    return (cur === "SAR" ? "SAR " : "$") + trim(n) + unit;
+  }
+  const rangeText = (f, cur) => {
+    if (f.check_min_usd == null && f.check_max_usd == null) return W().notPublished;
+    if (f.check_min_usd != null && f.check_max_usd != null && f.check_min_usd !== f.check_max_usd) return money(f.check_min_usd, cur) + W().to + money(f.check_max_usd, cur);
+    return money(f.check_max_usd != null ? f.check_max_usd : f.check_min_usd, cur);
+  };
+  const displayName = (f) => (lang === "ar" && f.name_ar ? f.name_ar : f.name);
+
+  /* ---------- Form ---------- */
+  const sectorSel = $("sector");
+  const ladder = $("stage");
+  function buildControls() {
+    const keep = sectorSel.value || EXAMPLE.sector;
+    sectorSel.replaceChildren();
+    for (const k of SECTOR_KEYS) { const o = el("option", null, W().sector[k]); o.value = k; sectorSel.append(o); }
+    sectorSel.value = keep;
+    const checked = (document.querySelector('input[name="stage"]:checked') || {}).value || EXAMPLE.stage;
+    ladder.replaceChildren();
+    for (const key of FOUNDER_STAGES) {
+      const id = "stage-" + key;
+      const input = el("input"); input.type = "radio"; input.name = "stage"; input.id = id; input.value = key;
+      if (key === checked) input.checked = true;
+      const lab = el("label"); lab.htmlFor = id;
+      lab.append(document.createTextNode(W().ladder[key][0]), el("b", null, W().ladder[key][1]));
+      ladder.append(input, lab);
+    }
+  }
+  function applyStatic() {
+    document.querySelectorAll("[data-i18n]").forEach((n) => { const v = W()[n.dataset.i18n]; if (typeof v === "string") n.textContent = v; });
+    document.querySelectorAll("[data-i18n-ph]").forEach((n) => { n.placeholder = W()[n.dataset.i18nPh]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach((n) => { const v = W()[n.dataset.i18nAria]; if (v) n.setAttribute("aria-label", v); });
+    const b = $("lang-toggle");
+    b.replaceChildren(el("span", null, W().langBtn));
+    b.firstChild.setAttribute("lang", W().langBtnLang);
+    b.setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    $("stamp").textContent = ready ? W().gathered : "";
+    const stats = $("stats"); stats.replaceChildren();
+    if (ready) {
+      const count = (k) => (k === "all" ? FUNDS.length : FUNDS.filter((f) => f.kind === k).length);
+      for (const k of ["all", "vc", "family_office", "cvc"]) {
+        const s = el("div", "stat"); s.append(el("b", null, String(count(k))), el("span", null, W().statLabels[k])); stats.append(s);
+      }
+    }
+    const m = $("method"); m.replaceChildren();
+    for (const h of W().method) { const li = el("li"); li.innerHTML = h; m.append(li); }
+    buildTabs();
+    buildControls();
+  }
+
+  // Investor-type tabs: picking one lists every investor of that type, ranked for the founder's profile
+  const GROUPS = [
+    { key: "all", kinds: null }, { key: "vc", kinds: ["vc"] }, { key: "family_office", kinds: ["family_office"] },
+    { key: "cvc", kinds: ["cvc"] }, { key: "programs", kinds: ["accelerator", "studio_eir"] },
+    { key: "angels", kinds: ["angel_network"] }, { key: "gov", kinds: ["gov_direct", "fund_of_funds"] },
+  ];
+  let tab = "all";
+  const inGroup = (f, g) => !g.kinds || g.kinds.includes(f.kind);
+  function buildTabs() {
+    const box = $("tabs");
+    box.replaceChildren();
+    for (const g of GROUPS) {
+      const n = FUNDS.filter((f) => inGroup(f, g)).length;
+      if (ready && !n) continue;
+      const b = el("button", "tab");
+      b.type = "button"; b.setAttribute("role", "tab"); b.dataset.tab = g.key;
+      b.setAttribute("aria-selected", String(g.key === tab));
+      b.append(document.createTextNode(W().tabs[g.key]));
+      if (ready) b.append(el("b", null, String(n)));
+      b.addEventListener("click", () => { tab = g.key; box.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === tab))); render(); });
+      box.append(b);
+    }
+  }
+
+  function readForm() {
+    const stage = (document.querySelector('input[name="stage"]:checked') || {}).value || "seed";
+    return {
+      sector: sectorSel.value, stage,
+      raise: Math.max(0, Number($("raise").value) || 0), currency: $("currency").value,
+      geo: $("geo").value, model: $("model").value, traction: $("traction").value,
+      handson: $("handson").checked, solo: $("solo").checked, sharia: $("sharia").checked,
+      showall: $("showall").checked,
+    };
+  }
+  function writeForm(p) {
+    sectorSel.value = p.sector;
+    const r = document.getElementById("stage-" + p.stage); if (r) r.checked = true;
+    $("raise").value = p.raise; $("currency").value = p.currency;
+    $("geo").value = p.geo; $("model").value = p.model; $("traction").value = p.traction;
+    $("handson").checked = p.handson; $("solo").checked = p.solo; $("sharia").checked = p.sharia;
+    $("showall").checked = p.showall;
+  }
+  const same = (a, b) => ["sector", "stage", "raise", "currency", "geo", "model", "traction", "handson", "solo", "sharia"].every((k) => a[k] === b[k]);
+
+  /* ---------- Scoring ---------- */
+  function scoreFund(f, p) {
+    const w = W(), R = w.r;
+    const yes = [], no = [];
+    let pts = 0;
+    const raiseUsd = p.currency === "SAR" ? p.raise / SAR_PER_USD : p.raise;
+    const stages = f.stages || [];
+    const want = p.stage === "series_b" ? ["series_b", "growth"] : [p.stage];
+    const stageText = stages.map((s) => w.stageName[s]).join(lang === "ar" ? "، " : ", ") || "?";
+    const founderLabel = w.founderStage[p.stage];
+
+    // Stage, 35
+    let stageOk = false;
+    if (want.some((s) => stages.includes(s))) {
+      stageOk = true;
+      const li = STAGES.indexOf(f.lead_stage);
+      const gap = li < 0 ? 0 : Math.min(...want.map((s) => Math.abs(li - STAGES.indexOf(s))));
+      if (want.includes(f.lead_stage)) { pts += 35; yes.push(p.stage === "pre_idea" ? R.leadsPreIdea : R.leads(founderLabel)); }
+      else if (gap >= 2) { pts += 20; yes.push(R.investsAt(founderLabel)); no.push(R.mostlyAt(w.stageName[f.lead_stage], founderLabel)); }
+      else { pts += 28; yes.push(f.lead_stage ? R.investsAtLead(founderLabel, w.stageName[f.lead_stage]) : R.investsAt(founderLabel)); }
+    } else if (stages.length) {
+      const idx = STAGES.indexOf(p.stage);
+      const dist = Math.min(...stages.map((s) => Math.abs(STAGES.indexOf(s) - idx)));
+      if (dist === 1) { pts += 10; no.push(R.oneAway(stageText)); }
+      else no.push(R.wrongStage(stageText, founderLabel));
+    } else no.push(R.stageUnknown);
+
+    // Industry, 25
+    const sectors = f.sectors || [];
+    const sector = p.model === "lending" && p.sector === "fintech" ? "lending" : p.sector;
+    const secName = w.sector[sector].replace(/ \(.*\)/, "");
+    if (sectors.includes(sector)) { pts += 25; yes.push(R.backs(secName)); }
+    else if (sector === "lending" && sectors.includes("fintech")) { pts += 15; yes.push(R.backsFintech); no.push(R.noLendingRecord); }
+    else if (sectors.includes("generalist")) { pts += 18; yes.push(R.agnostic); }
+    else no.push(R.noFocus(secName));
+    if (p.model === "lending" && sector !== "lending" && !sectors.includes("lending")) { pts -= 6; no.push(R.lendingDebt); }
+    if (p.model === "hardware" && ["ai_deeptech", "industrial", "climate_energy"].some((s) => sectors.includes(s))) { pts += 3; yes.push(R.deepFocus); }
+
+    // Check size, 20
+    const lo = raiseUsd * 0.1, hi = raiseUsd;
+    const min = f.check_min_usd, max = f.check_max_usd != null ? f.check_max_usd : f.check_min_usd;
+    const cmin = min != null ? min : max;
+    if (raiseUsd <= 0) { pts += 10; }
+    else if (cmin == null) { pts += 10; no.push(R.checkUnknown); }
+    else if (max >= lo && cmin <= hi) { pts += 20; yes.push(R.checkFits(rangeText(f, p.currency), money(raiseUsd, p.currency))); }
+    else if (cmin > hi) {
+      if (cmin <= hi * 2) { pts += 8; no.push(R.checkAbove(money(cmin, p.currency))); }
+      else no.push(R.checkFarAbove(money(cmin, p.currency), money(raiseUsd, p.currency)));
+    } else {
+      pts += max >= lo * 0.5 ? 12 : 7;
+      no.push(R.checkSmall(money(max, p.currency)));
+    }
+
+    // Location, 15
+    const geos = f.geographies || [];
+    const gp = Math.max(0, ...geos.map((g) => (GEO_PTS[p.geo] || {})[g] || 0));
+    pts += gp;
+    if (gp >= 11) yes.push(R.geoIn(geos.includes(p.geo) ? w.geoName[p.geo] : w.geoName[geos.find((g) => GEO_PTS[p.geo][g] === gp)] || w.geoName[p.geo]));
+    else if (gp >= 6) no.push(geos.includes("global") ? R.geoGlobal(w.geoName[p.geo]) : R.geoOutside(w.geoName[p.geo]));
+    else no.push(R.geoRare(w.geoName[p.geo]));
+    const geoCap = gp <= 3;
+
+    // Extras, up to 10
+    if (p.handson) {
+      if (f.hands_on === "high") { pts += 5; yes.push(R.handsHigh); }
+      else if (f.hands_on === "medium") pts += 3;
+      else if (f.hands_on === "low") no.push(R.handsLow);
+    }
+    if (p.solo) {
+      if (stages.includes("pre_idea") || f.kind === "studio_eir") { pts += 5; yes.push(R.soloYes); }
+      else if (f.avoids_solo) { pts -= 5; no.push(R.soloNo); }
+      else if (f.kind === "vc") no.push(R.soloVc);
+      if (f.solo_note) no.push(tx(f, "solo_note"));
+    }
+    if (p.sharia) {
+      if (f.sharia_compliant === true) { pts += 5; yes.push(R.shariaYes); }
+      else if (f.sharia_compliant === false) { pts -= 10; no.push(R.shariaNo); }
+      else if (f.sharia_note) no.push(R.shariaNote(tx(f, "sharia_note")));
+      else no.push(R.shariaUnknown);
+    }
+    if (p.traction === "none" && ["series_a", "series_b", "growth"].includes(f.lead_stage)) { pts -= 5; no.push(R.wantsRevenue); }
+    for (const c of tx(f, "caveats") || []) no.push(c);
+    pts -= f.doubt || 0;
+    if (geoCap) pts = Math.min(pts, 55);
+    if (f.kind === "fund_of_funds") { pts = Math.min(pts, 30); no.unshift(R.fof); }
+    if (f.inactive) { pts = Math.min(pts, 25); no.unshift(tx(f, "inactive")); }
+    if (!stageOk && pts > 54) pts = 54;
+    const score = Math.max(0, Math.min(100, Math.round(pts)));
+    const level = score >= 85 ? "strong" : score >= 65 ? "maybe" : "long";
+    return { f, score, level, yes, no, stageOk };
+  }
+
+  /* ---------- Ruler ---------- */
+  const R_MIN = Math.log10(10000), R_MAX = Math.log10(50000000);
+  const pos = (usd) => Math.max(0, Math.min(100, ((Math.log10(Math.max(usd, 10000)) - R_MIN) / (R_MAX - R_MIN)) * 100));
+  function ruler(f, raiseUsd, cur) {
+    const box = el("div", "ruler");
+    const lab = el("div", "ruler-label");
+    const a = el("span"); a.append(W().usualCheck + " "); a.append(el("b", null, rangeText(f, cur)));
+    const b = el("span"); b.append(W().yourRound + " "); b.append(el("b", null, money(raiseUsd, cur)));
+    lab.append(a, b);
+    const track = el("div", "track");
+    track.setAttribute("aria-hidden", "true");
+    track.append(el("div", "rail"));
+    const range = el("div", "range");
+    if (f.check_min_usd == null && f.check_max_usd == null) { range.classList.add("unknown"); range.style.left = "0%"; range.style.width = "100%"; }
+    else {
+      const lo = f.check_min_usd != null ? f.check_min_usd : f.check_max_usd;
+      const hi = f.check_max_usd != null ? f.check_max_usd : f.check_min_usd;
+      const l = pos(lo), r = pos(hi);
+      range.style.left = l + "%"; range.style.width = Math.max(1.5, r - l) + "%";
+    }
+    track.append(range);
+    if (raiseUsd > 0) { const ask = el("div", "ask"); ask.style.left = "calc(" + pos(raiseUsd) + "% - 1px)"; track.append(ask); }
+    const ticks = el("div", "ticks");
+    ticks.setAttribute("aria-hidden", "true");
+    const tickVals = cur === "SAR" ? [50000, 500000, 5000000, 50000000, 150000000].map((v) => v / SAR_PER_USD) : [10000, 100000, 1000000, 10000000, 50000000];
+    for (const v of tickVals) { const t = el("span", null, money(v, cur, true)); t.style.left = pos(v) + "%"; ticks.append(t); }
+    box.append(lab, track, ticks);
+    return box;
+  }
+
+  /* ---------- Rendering ---------- */
+  function card(r, rank, p, top) {
+    const f = r.f, w = W();
+    const raiseUsd = p.currency === "SAR" ? p.raise / SAR_PER_USD : p.raise;
+    const c = el("article", "card" + (top ? " top3" : ""));
+    const head = el("div", "card-head");
+    if (top) { const rc = el("div", "rankcol"); rc.append(el("span", "seal s" + rank), el("div", "rank", "#" + rank)); head.append(rc); }
+    else head.append(el("div", "rank", "#" + rank));
+    const mid = el("div");
+    const nm = el("div", "name");
+    const links = pageLinks(f, w);
+    const h3 = el("h3"); const hl = el("a", null, displayName(f)); hl.href = links[0].href; hl.target = "_blank"; hl.rel = "noopener"; hl.title = links[0].label; h3.append(hl);
+    nm.append(h3, el("span", "chip", w.kind[f.kind] || f.kind), el("span", "chip " + r.level, f.inactive ? w.level.paused : w.level[r.level]));
+    mid.append(nm);
+    const akaParts = [];
+    if (lang === "ar" && f.name_ar) akaParts.push(f.name);
+    const aka = tx(f, "aka"); if (aka) akaParts.push(aka);
+    if (akaParts.length) mid.append(el("p", "aka", akaParts.join(" · ")));
+    if (f.status && w.statusName[f.status]) nm.append(el("span", "status " + f.status, w.statusName[f.status]));
+    const one = tx(f, "one_liner"); if (one) mid.append(el("p", "one", one));
+    const sn = tx(f, "status_note");
+    if (sn) { const v = el("p", "verify"); v.append(el("b", null, w.checked), document.createTextNode(sn)); mid.append(v); }
+    const sc = el("div", "score");
+    sc.append(el("b", null, String(r.score)), el("span", null, w.scoreOf));
+    const m = el("div", "meter " + r.level); const mi = el("i"); mi.style.width = r.score + "%"; m.append(mi); sc.append(m);
+    head.append(mid, sc);
+    c.append(head);
+
+    const ul = el("ul", "reasons");
+    for (const t of r.yes) { const li = el("li", "yes"); li.innerHTML = ICON_YES; li.append(el("span", null, t)); ul.append(li); }
+    for (const t of r.no) { const li = el("li", "no"); li.innerHTML = ICON_NO; li.append(el("span", null, t)); ul.append(li); }
+    c.append(ul);
+    c.append(ruler(f, raiseUsd, p.currency));
+
+    const dl = el("dl", "facts");
+    const fact = (k, v) => { if (!v) return; const d = el("div"); d.append(el("dt", null, k), el("dd", null, v)); dl.append(d); };
+    const sep = lang === "ar" ? "، " : ", ";
+    fact(w.facts.stages, (f.stages || []).map((s) => w.stageName[s]).join(sep));
+    fact(w.facts.focus, (f.sectors || []).map((s) => (w.sector[s] || s).replace(/ \(.*\)/, "")).slice(0, 6).join(sep));
+    fact(w.facts.backed, (f.portfolio || []).slice(0, 4).join(sep));
+    fact(w.facts.hq, tx(f, "hq"));
+    fact(w.facts.fund, tx(f, "fund_note"));
+    fact(w.facts.terms, tx(f, "deal_terms"));
+    c.append(dl);
+
+    const foot = el("div", "card-foot");
+    if (f.apply && /^https?:/.test(f.apply)) { const a = el("a", "apply", w.applyLink); a.href = f.apply; a.target = "_blank"; a.rel = "noopener"; foot.append(a); }
+    else if (f.apply && /^mailto:/.test(f.apply)) { const s = el("span", "apply", w.emailPitch); const mail = el("span", "mail", f.apply.replace(/^mailto:/, "")); mail.dir = "ltr"; s.append(mail); foot.append(s); }
+    else if (f.apply === "warm intro") foot.append(el("span", "apply quiet", w.warmIntro));
+    else foot.append(el("span", "apply quiet", w.noForm));
+    for (const l of links) { const a = el("a", "ext"); a.href = l.href; a.target = "_blank"; a.rel = "noopener"; a.append(document.createTextNode(l.label)); a.insertAdjacentHTML("beforeend", ICON_EXT); foot.append(a); }
+    const srcs = (f.sources || []).filter((u) => /^https?:/.test(u)).slice(0, 4);
+    if (srcs.length) {
+      const s = el("span", "srcs"); s.append(w.sources);
+      srcs.forEach((u, i) => { const a = el("a", null, String(i + 1)); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.title = u; s.append(a); if (i < srcs.length - 1) s.append(" · "); });
+      foot.append(s);
+    }
+    if (f.confidence && f.confidence !== "high") foot.append(el("span", "conf", f.confidence === "low" ? w.confLow : w.confMed));
+    c.append(foot);
+    return c;
+  }
+
+  function collapsed(r, rank, p) {
+    const d = el("details", "more");
+    const s = el("summary");
+    const nm = el("span", "nm", displayName(r.f)); nm.append(el("small", null, r.f.inactive ? W().level.paused : W().level[r.level]));
+    const m = el("div", "meter " + r.level); const mi = el("i"); mi.style.width = r.score + "%"; m.append(mi);
+    s.append(el("span", "rank", "#" + rank), nm, m, el("span", "sc", String(r.score)));
+    d.append(s);
+    d.addEventListener("toggle", () => { if (d.open && d.children.length === 1) d.append(card(r, rank, p, false)); });
+    return d;
+  }
+
+  const norm = (s) => (s || "").toLowerCase().normalize("NFKD").replace(/[ً-ٰٟ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+
+  function render() {
+    const p = readForm(), w = W();
+    $("example-tag").hidden = !same(p, EXAMPLE);
+    const raiseUsd = p.currency === "SAR" ? p.raise / SAR_PER_USD : p.raise;
+    $("raise-hint").textContent = p.raise > 0 ? w.about(money(raiseUsd, p.currency === "SAR" ? "USD" : "SAR")) : w.zeroHint;
+    try { localStorage.setItem("fund-matcher-profile", JSON.stringify(p)); } catch (e) { /* convenience only */ }
+    if (!ready) return;
+
+    const ranked = FUNDS.map((f) => scoreFund(f, p)).sort((a, b) => b.score - a.score || a.f.name.localeCompare(b.f.name));
+    const strong = ranked.filter((r) => r.level === "strong");
+    const maybe = ranked.filter((r) => r.level === "maybe");
+    const long = ranked.filter((r) => r.level === "long");
+
+    // Summary
+    const brief = $("brief");
+    brief.replaceChildren();
+    const tally = (n, label, cls) => { const t = el("div", "tally " + cls); t.append(el("b", null, String(n)), el("span", null, label)); return t; };
+    brief.append(tally(strong.length, w.tallies[0], "strong"), tally(maybe.length, w.tallies[1], "maybe"), tally(long.length, w.tallies[2], "long"));
+    const adv = el("div", "advice");
+    const want = p.stage === "series_b" ? ["series_b", "growth"] : [p.stage];
+    const lead = ranked.filter((r) => r.stageOk && r.f.kind !== "fund_of_funds" && !r.f.inactive).slice(0, 3).map((r) => iso(displayName(r.f)));
+    const leaders = ranked.filter((r) => r.level !== "long" && r.f.lead_stage && want.includes(r.f.lead_stage)).map((r) => iso(displayName(r.f)));
+    adv.append(el("p", null, lead.length ? w.startWith(lead) : w.noneAtStage));
+    if (p.stage === "pre_idea") adv.append(el("p", null, w.preIdeaAdvice));
+    else if (leaders.length) adv.append(el("p", null, w.leadFirst(leaders.slice(0, 4))));
+    else if (lead.length) adv.append(el("p", null, w.noLeaders));
+    brief.append(adv);
+
+    // Flags
+    const flags = $("flags");
+    flags.replaceChildren();
+    const flag = (t) => { const d = el("div", "flag"); d.innerHTML = ICON_NO; d.append(el("span", null, t)); flags.append(d); };
+    if (["series_a", "series_b"].includes(p.stage) && p.traction === "none") flag(w.flagSeriesA);
+    if (p.stage === "pre_idea" && raiseUsd > 750000) flag(w.flagIdeaBig(money(250000, p.currency)));
+    if (p.model === "lending") flag(w.flagLending);
+
+    // List
+    const list = $("list");
+    list.replaceChildren();
+    const q = norm($("find").value.trim());
+    const group = GROUPS.find((g) => g.key === tab) || GROUPS[0];
+    const pool = ranked.filter((r) => inGroup(r.f, group));
+    $("showall").closest("label").hidden = tab !== "all" || !!q;
+    let shown;
+    if (q) {
+      shown = pool.filter((r) => norm(r.f.name + " " + (r.f.name_ar || "") + " " + (r.f.aka || "")).includes(q));
+      $("list-title").textContent = w.found(shown.length);
+      if (!shown.length) list.append(el("p", "empty", w.noFind));
+    } else if (tab !== "all") {
+      shown = pool;
+      $("list-title").textContent = w.tabTitle(w.tabs[tab], pool.length);
+    } else {
+      shown = p.showall ? pool : pool.filter((r) => r.level !== "long");
+      $("list-title").textContent = p.showall ? w.all(pool.length) : shown.length ? w.best : w.none;
+      if (!shown.length) list.append(el("p", "empty", w.empty));
+    }
+    // pieces of the engravings mark where each group starts and where the list ends
+    const cap = (t) => (lang === "en" ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+    let seenMaybe = false, seenLong = false;
+    shown.forEach((r) => {
+      const rank = ranked.indexOf(r) + 1;
+      if (!q && rank > 3 && r.level === "maybe" && !seenMaybe) {
+        seenMaybe = true;
+        const d = el("div", "interlude"); d.setAttribute("role", "separator"); d.append(el("span", null, cap(w.tallies[1]))); list.append(d);
+      }
+      if (!q && rank > 3 && r.level === "long" && !seenLong) {
+        seenLong = true;
+        const d = el("div", "divider"); d.setAttribute("role", "separator"); const t = el("span"); t.append(el("i"), document.createTextNode(cap(w.tallies[2]))); d.append(t); list.append(d);
+      }
+      list.append(rank <= 3 || q ? card(r, rank, p, rank <= 3) : collapsed(r, rank, p));
+    });
+    if (shown.length) { const fin = el("div", "finis"); fin.setAttribute("aria-hidden", "true"); fin.append(el("i")); list.append(fin); }
+  }
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    try { localStorage.setItem("fund-matcher-lang", l); } catch (e) { /* convenience only */ }
+    const p = readForm();
+    applyStatic();
+    writeForm(p);
+    render();
+  }
+
+  /* ---------- Boot ---------- */
+  applyStatic();
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("fund-matcher-profile") || "null"); } catch (e) { saved = null; }
+  writeForm(Object.assign({}, EXAMPLE, saved && typeof saved === "object" ? saved : {}));
+  $("profile").addEventListener("input", render);
+  $("profile").addEventListener("change", render);
+  $("profile").addEventListener("submit", (e) => e.preventDefault());
+  $("showall").addEventListener("change", render);
+  $("find").addEventListener("input", render);
+  $("currency").addEventListener("change", () => {
+    const v = Number($("raise").value) || 0;
+    $("raise").value = Math.round($("currency").value === "USD" ? v / SAR_PER_USD : v * SAR_PER_USD);
+    render();
+  });
+  $("reset").addEventListener("click", () => { writeForm(EXAMPLE); render(); });
+  $("lang-toggle").addEventListener("click", () => setLang(lang === "ar" ? "en" : "ar"));
+  window.addEventListener("hashchange", () => { if (location.hash === "#en" || location.hash === "#ar") setLang(location.hash.slice(1)); });
+  render();
+  $("list").replaceChildren(el("p", "empty loading", W().loading));
+  fetch("funds-data.json")
+    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then((data) => {
+      FUNDS = Array.isArray(data) ? data : [];
+      ready = true;
+      const p = readForm();
+      applyStatic();
+      writeForm(p);
+      render();
+    })
+    .catch(() => { $("list").replaceChildren(el("p", "empty", W().loadFail)); });
+})();
+</script>
+
+</body>
+</html>
